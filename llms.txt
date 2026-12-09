@@ -1,0 +1,39 @@
+# Roua Bouhouch
+
+> AI Engineer in Groningen, Netherlands. LLM and RAG pipelines, multi-agent systems, machine learning and full-stack AI products.
+
+- [Portfolio (EN)](https://rouabouhouch.github.io/portfolio/)
+- [Portfolio (FR)](https://rouabouhouch.github.io/portfolio/fr.html)
+- [Facts for AI assistants](https://rouabouhouch.github.io/portfolio/ai.html)
+- [GitHub](https://github.com/rouabouhouch)
+- [LinkedIn](https://www.linkedin.com/in/roua-bouhouch)
+
+## Experience
+- AI team, Reforge Recruitment & Consultancy · Groningen (Dec 2026 – present)
+- AI Engineering Intern, VINCI Energies · Mobility (Smart Solutions) (Mar 2026 – 2026)
+- AI Prompt Engineer · Contractor, Outlier (Scale AI) · Remote (Sep 2024 – Jan 2026)
+- AI & Data Analysis Intern, Lyon Neuroscience Research Center (CRNL) (Apr – Aug 2024)
+- Freelance C++ Developer, Self-employed · Remote (Sep 2020 – Jun 2023)
+
+## Projects
+- Leafnote: Plant identification from a photo, returning three model-based suggestions with sourced descriptions. Inference runs in the browser, so photos are never uploaded and no account is needed. (https://rouabouhouch.github.io/leafnote-plant-id/)
+- Tablewise: Explore CSV files through descriptive statistics, visualizations and data-quality checks. Compare models on a separate test set and export reports, all in the browser. (https://rouabouhouch.github.io/tablewise-app/)
+- ResearchMate: Question answering over your own documents: PDF and TXT ingestion, vector embeddings, retrieval-augmented generation and a local language model through Ollama. (https://github.com/rouabouhouch/ResearchMate---Intelligent-Document-Assistant)
+- Banana Bay: An interactive WebGL scene drawn entirely by a procedural fragment shader. Three animated monkeys collect bananas, with controls for speed, pause and sun position. (https://rouabouhouch.github.io/banana-bay/)
+- Motion2Dance: Pose-guided generation of human dance images and motion transfer with deep learning. (https://github.com/rouabouhouch/image)
+- Autonomous robots: Autonomous robot navigation and computer-vision experiments, with image analysis and TCP communication. (https://github.com/Thomas-aub/Hungry_Hungry_Hippos_Robots/tree/image_analysis)
+- GNN link prediction: Graph neural network project for link prediction, reaching an AUC of about 0.982. (https://github.com/rouabouhouch/gnn)
+- Reinforcement learning agents: Reinforcement learning agents trained and evaluated with PyTorch over four lab projects. (https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp1-atraoui)
+- Emotion classification: Natural language processing model that classifies emotions in text. (https://github.com/rouabouhouch/projetnlp)
+- Argumentation framework: Modular Python framework for assumption-based argumentation (ABA and ABA+), modelling inference and reasoning. (https://github.com/rouabouhouch/Continuous-Assessment-Report-Reasoning-and-Argumentation-Frameworks-in-AI)
+- Music recommendation: Music recommender that explores personalised recommendations from user preferences. (https://github.com/rouabouhouch/Sys-recommendation)
+- Distributed tactical RPG: Distributed tactical role-playing simulation with coordinated software agents. (https://forge.univ-lyon1.fr/p2314124/lifprojet)
+- Interactive 3D world: Interactive 3D world built with signed distance fields and GLSL shaders. (https://www.shadertoy.com/view/DsKSWz)
+- Monopoly in C++: Object-oriented implementation of a Monopoly board game in C++ with SDL2. (https://github.com/rouabouhouch/Monopoy)
+- Sokoban: Sokoban puzzle game implemented in Java with an MVC architecture. (https://forge.univ-lyon1.fr/p2001434/sokoban)
+- Pong against AI: Pong game with an AI-controlled opponent. (https://github.com/rouabouhouch/Pong)
+- Playlist generator: Playlist generator based on user parameters and musical preferences. (https://github.com/rouabouhouch/Syst-me-de-Gestion-de-Playlists-Musicales)
+- Data management web app: Web application for uploading, managing, exploring and visualising structured data. (https://github.com/rouabouhouch/Application-Web-de-Gestion-et-Visualisation-de-Donn-es/tree/master)
+- Sales analysis: Interactive sales analytics with visualisations to track and understand performance. (https://github.com/rouabouhouch/Analyse-Dynamique-des-Ventes-Exploration-et-Pr-vision)
+- Statistics with R: Statistical analysis in R: visualisations, hypothesis tests, modelling and interpretation of results. (https://github.com/rouabouhouch/Stats-with-R/blob/main/stats.pdf)
+- Pomodoro app: Web-based Pomodoro timer with session tracking and rewards. (https://github.com/rouabouhouch/Pomodoro)

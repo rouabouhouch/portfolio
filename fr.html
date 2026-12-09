@@ -1,923 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio de Roua Bouhouch - Ingénieure en Intelligence Artificielle et Développeuse Full Stack">
-    <meta name="keywords" content="IA, Machine Learning, Développement Web, Python, Deep Learning, Portfolio">
-    <title>Roua Bouhouch | Ingénieure IA & Développeuse</title>
-    
-    <!-- Preload critical assets -->
-    <link rel="preload" href="styles.css" as="style">
-    <link rel="preload" href="legacy.js" as="script">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="legacy.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script defer src="legacy.js"></script>
-  </head>
-  <body>
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roua Bouhouch | Ingénieure IA</title>
+<meta name="description" content="Roua Bouhouch, ingénieure IA à Groningue. Pipelines LLM et RAG, systèmes multi-agents et produits IA full-stack, avec code et démos pour chaque projet.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://rouabouhouch.github.io/portfolio/fr.html">
+<link rel="alternate" hreflang="en" href="https://rouabouhouch.github.io/portfolio/">
+<link rel="alternate" hreflang="fr" href="https://rouabouhouch.github.io/portfolio/fr.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roua Bouhouch | Ingénieure IA">
+<meta property="og:description" content="Roua Bouhouch, ingénieure IA à Groningue. Pipelines LLM et RAG, systèmes multi-agents et produits IA full-stack, avec code et démos pour chaque projet.">
+<meta property="og:url" content="https://rouabouhouch.github.io/portfolio/fr.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23fff'%3ERB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
 
-    <header class="header">
-      <div class="container">
-        <div class="logo">
-          <span class="logo-text">RB</span>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="mono" href="#s01" aria-label="Roua Bouhouch">RB<span>.</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul><li><a href="#about" data-spy="about">Profil</a></li><li><a href="#work" data-spy="work">Projets</a></li><li><a href="#skills" data-spy="skills">Compétences</a></li><li><a href="#roles" data-spy="roles">Rôles</a></li><li><a href="#experience" data-spy="experience">Parcours</a></li><li><a href="#cv" data-spy="cv">CV</a></li><li><a href="#contact" data-spy="contact">Contact</a></li></ul>
+    </nav>
+    <div class="top-actions">
+      <a class="lang" href="./" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="s01" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="intro">Ingénieure IA à Groningue. <strong>Je construis une IA qui sert.</strong></p>
+      <h1 id="hero-name" class="name"><span>Roua</span><span>Bouhouch</span></h1>
+      <p class="bio">Pipelines LLM et RAG, workflows multi-agents, et le logiciel et le déploiement autour. Master en Intelligence Artificielle, avec un socle en C++ et en développement full-stack.</p>
+      <ul class="stats"><li><b>21</b><span>projets avec code, démo ou rapport</span></li><li><b>5</b><span>postes depuis 2020, du C++ freelance à la GenAI</span></li><li><b>975</b><span>au TOEIC, je travaille en anglais et en français</span></li></ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="#work">Voir mes projets <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#contact">Me contacter <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="portrait"><img src="images/hero.png" alt="Illustration d’une développeuse à son bureau avec des fenêtres de code" width="1280" height="769" fetchpriority="high"></figure>
+      <div class="stack" tabindex="0" aria-describedby="stack-hint">
+        <span class="stack-label">Ma stack</span>
+        <span class="stack-hint" id="stack-hint">survolez pour voir les outils</span>
+        <div class="stack-pop" role="group" aria-label="Les outils que j’utilise">
+          <div><h3>IA générative</h3><ul><li>LLMs</li><li>RAG</li><li>Agents</li><li>Embeddings</li><li>Prompt engineering</li><li>RLHF</li><li>Ollama</li></ul></div><div><h3>Machine learning</h3><ul><li>PyTorch</li><li>GNN</li><li>DQN / PPO</li><li>scikit-learn</li><li>ONNX Runtime</li><li>Computer vision</li></ul></div><div><h3>Logiciel &amp; MLOps</h3><ul><li>Python</li><li>C++</li><li>TypeScript</li><li>Next.js</li><li>FastAPI</li><li>Azure</li><li>Docker</li><li>CI/CD</li></ul></div>
         </div>
-        
-        <button class="toggle-btn" aria-label="Menu de navigation" aria-expanded="false">
-          <span class="hamburger"></span>
-        </button>
-        
-        <nav class="nav">
-          <ul class="nav-list">
-            <li><a href="#hero" class="nav-link">Accueil</a></li>
-            <li><a href="#about" class="nav-link">À Propos</a></li>
-            <li><a href="#competences" class="nav-link">Compétences</a></li>
-            <li><a href="#projets" class="nav-link">Projets</a></li>
-            <li><a href="#contact" class="nav-link btn-nav">Contact</a></li>
-            <li><a href="index.html" class="nav-link" lang="en" aria-label="English version">EN</a></li>
-          </ul>
-        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">01 / Ce que je fais</p><h2 id="about-h">Du besoin à <span>une IA qui tourne.</span></h2></header>
+    <ol class="steps"><li class="reveal"><span class="step-n">01</span><span class="step-when">2024</span><h3>Licence Informatique</h3><p>Université Claude Bernard Lyon 1</p></li><li class="reveal"><span class="step-n">02</span><span class="step-when">2024–2026</span><h3>Master Intelligence Artificielle</h3><p>Université Claude Bernard Lyon 1</p></li><li class="reveal"><span class="step-n">03</span><span class="step-when">Aujourd’hui</span><h3>Équipe IA, Reforge</h3><p>Groningue, Pays-Bas</p></li></ol>
+    <p class="statement reveal">Je tiens à la traçabilité, à la fiabilité et au vrai déploiement, pas seulement aux démos.</p>
+    <div class="about-grid">
+      <div class="tools reveal">
+        <h3 class="sub-h">Les outils que j’utilise</h3>
+        <div class="tool-group"><h4>IA générative</h4><ul class="tags"><li>LLMs</li><li>RAG</li><li>Agents</li><li>Embeddings</li><li>Prompt engineering</li><li>RLHF</li><li>Ollama</li></ul></div><div class="tool-group"><h4>Machine learning</h4><ul class="tags"><li>PyTorch</li><li>GNN</li><li>DQN / PPO</li><li>scikit-learn</li><li>ONNX Runtime</li><li>Computer vision</li></ul></div><div class="tool-group"><h4>Logiciel &amp; MLOps</h4><ul class="tags"><li>Python</li><li>C++</li><li>TypeScript</li><li>Next.js</li><li>FastAPI</li><li>Azure</li><li>Docker</li><li>CI/CD</li></ul></div>
+      </div>
+      <figure class="layers reveal" aria-labelledby="layers-cap">
+        <figcaption id="layers-cap"><span class="sub-h">Les couches d’un pipeline RAG que j’ai construit</span><span class="layers-hint">Faites glisser pour tourner · cliquez sur une couche</span></figcaption>
+        <div class="layers-stage" tabindex="0" aria-label="Faites glisser pour tourner · cliquez sur une couche">
+          <div class="layers-rig">
+            <button type="button" class="layer" style="--i:0" data-layer="0" aria-pressed="true"><span>01</span>Documents industriels</button><button type="button" class="layer" style="--i:1" data-layer="1" aria-pressed="false"><span>02</span>Recherche sémantique</button><button type="button" class="layer" style="--i:2" data-layer="2" aria-pressed="false"><span>03</span>Analyse multi-agents</button><button type="button" class="layer" style="--i:3" data-layer="3" aria-pressed="false"><span>04</span>Exigences traçables</button>
+          </div>
+        </div>
+        <div class="layer-info" aria-live="polite">
+          <p data-info="0"><b>Documents industriels.</b> Les cahiers des charges et documents d’exigences entrent tels quels.</p><p data-info="1" hidden><b>Recherche sémantique.</b> Azure AI Search retrouve les passages utiles pour chaque question, chaque réponse reste liée à sa source.</p><p data-info="2" hidden><b>Analyse multi-agents.</b> Des agents LLM découpent l’analyse en étapes et vérifient le travail des autres.</p><p data-info="3" hidden><b>Exigences traçables.</b> Un rapport structuré où chaque exigence renvoie au document d’origine.</p>
+        </div>
+        <p class="layers-note">Chatway, VINCI Energies. Des cahiers des charges industriels en entrée, des exigences traçables en sortie.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div><p class="kicker">02 / Projets choisis</p><h2 id="work-h">Trois projets, <span>de près.</span></h2></div>
+      <div class="carousel-ctrl">
+        <span class="counter" aria-live="polite"><b class="c-now">01</b> / 03</span>
+        <button type="button" class="round" data-dir="-1" aria-label="Projet précédent">←</button>
+        <button type="button" class="round" data-dir="1" aria-label="Projet suivant">→</button>
       </div>
     </header>
-
-    <main id="main-content">
-      <section id="hero" class="hero">
-        <div class="container">
-          <div class="hero-content">
-            <div class="hero-text">
-              <h1 class="hero-title">
-                <span class="hero-greeting">Bonjour, je suis</span>
-                <span class="hero-name">Roua Bouhouch</span>
-              </h1>
-              <p class="hero-subtitle">Ingénieure en Intelligence Artificielle & Développeuse Full Stack</p>
-              <p class="hero-description">Ingénieure IA spécialisée dans les systèmes d'IA générative prêts pour la production, les LLM, le RAG et les systèmes multi-agents. Chez VINCI Energies, je conçois et industrialise des solutions d'analyse d'exigences, de recherche sémantique et de DevOps.</p>
-              <div class="hero-cta">
-                <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                <a href="#contact" class="btn btn-secondary">Me contacter</a>
-              </div>
-            </div>
-            <div class="hero-image">
-              <div class="image-placeholder">
-                <i class="fas fa-laptop-code"></i>
-              </div>
-            </div>
-          </div>
-          
-          <div class="hero-scroll">
-            <a href="#about" class="scroll-down" aria-label="Défiler vers le bas">
-              <i class="fas fa-chevron-down"></i>
-            </a>
-          </div>
+    <div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="02 / Projets choisis">
+      <article class="slide" aria-roledescription="slide" aria-label="1 / 3">
+        <div class="slide-img"><img src="images/portfolio-leafnote.svg" alt="" width="700" height="400" loading="lazy" decoding="async"></div>
+        <div class="slide-body">
+          <h3>Leafnote</h3><p class="slide-sub">Identification de plantes dans le navigateur</p>
+          <p>Identification d’une plante à partir d’une photo, avec trois suggestions du modèle et des descriptions sourcées. L’inférence tourne dans le navigateur : aucune photo n’est envoyée, aucun compte n’est requis.</p>
+          <ul class="tags"><li>Computer vision</li><li>ONNX Runtime</li><li>JavaScript</li></ul>
+          <div class="slide-links"><button type="button" class="btn btn-primary" data-open="leafnote">Étude de cas <span aria-hidden="true">→</span></button><a class="chip-link" href="https://rouabouhouch.github.io/leafnote-plant-id/" target="_blank" rel="noopener noreferrer">Démo<span class="arr" aria-hidden="true">↗</span></a><a class="chip-link" href="https://github.com/rouabouhouch/leafnote-plant-id" target="_blank" rel="noopener noreferrer">Code<span class="arr" aria-hidden="true">↗</span></a></div>
         </div>
-      </section>
-
-      <section id="about" class="about">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">À propos de moi</h2>
-            <div class="section-divider"></div>
-          </div>
-          
-          <div class="about-content">
-            <div class="about-text">
-              <div class="about-card">
-                <h3 class="about-subtitle">Ingénieure en Intelligence Artificielle</h3>
-                <p class="about-description">Ingénieure IA spécialisée dans les systèmes d'IA générative prêts pour la production, avec de solides bases en génie logiciel acquises lors de trois années de développement C++ en freelance.</p>
-                <p class="about-description">Chez VINCI Energies, je conçois et industrialise des solutions LLM et RAG pour l'ingénierie des exigences, combinant systèmes multi-agents, recherche sémantique et DevOps. Mon expertise comprend également le deep learning, l'apprentissage par renforcement et les réseaux de neurones graphiques.</p>
-                <p class="about-description">Je recherche un poste à temps plein d'AI Engineer.</p>
-                <div class="about-links">
-                  <a href="#contact" class="btn btn-outline">Ouverte aux postes d'AI Engineer</a>
-                  <a href="#projets" class="btn btn-primary">Voir mes projets IA</a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="about-stats">
-              <div class="stat-item">
-                <div class="stat-number">20+</div>
-                <div class="stat-label">Projets réalisés</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">15+</div>
-                <div class="stat-label">Technologies maîtrisées</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">3</div>
-                <div class="stat-label">Années d'expérience</div>
-              </div>
-            </div>
-          </div>
+      </article><article class="slide" aria-roledescription="slide" aria-label="2 / 3">
+        <div class="slide-img"><img src="images/portfolio-tablewise.svg" alt="" width="700" height="400" loading="lazy" decoding="async"></div>
+        <div class="slide-body">
+          <h3>Tablewise</h3><p class="slide-sub">Analyse de CSV et entraînement de modèles dans le navigateur</p>
+          <p>Explorer des fichiers CSV avec des statistiques descriptives, des visualisations et des contrôles de qualité. Comparer des modèles sur un jeu de test séparé et exporter des rapports, le tout dans le navigateur.</p>
+          <ul class="tags"><li>Data analysis</li><li>Machine learning</li><li>JavaScript</li></ul>
+          <div class="slide-links"><button type="button" class="btn btn-primary" data-open="tablewise">Étude de cas <span aria-hidden="true">→</span></button><a class="chip-link" href="https://rouabouhouch.github.io/tablewise-app/" target="_blank" rel="noopener noreferrer">Démo<span class="arr" aria-hidden="true">↗</span></a><a class="chip-link" href="https://github.com/rouabouhouch/tablewise-app" target="_blank" rel="noopener noreferrer">Code<span class="arr" aria-hidden="true">↗</span></a></div>
         </div>
-      </section>
-
-      <section id="competences" class="competences">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Mes Compétences</h2>
-            <div class="section-divider"></div>
-            <p class="section-subtitle">Technologies et domaines d'expertise</p>
-          </div>
-          
-          <div class="competences-grid">
-            <div class="skill-category">
-              <h3 class="category-title">Intelligence Artificielle</h3>
-              <div class="skills-list">
-                <div class="skill-item">
-                  <i class="fas fa-brain skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Machine Learning</h4>
-                    <p class="skill-desc">Régression, classification, clustering, réduction de dimensionnalité</p>
-                  </div>
-                </div>
-                <div class="skill-item">
-                  <i class="fas fa-network-wired skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Deep Learning</h4>
-                    <p class="skill-desc">CNN, RNN, PyTorch, TensorFlow, vision par ordinateur, NLP</p>
-                  </div>
-                </div>
-                <div class="skill-item">
-                  <i class="fas fa-robot skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Reinforcement Learning</h4>
-                    <p class="skill-desc">Q-Learning, DQN, agents intelligents, optimisation de politiques</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="skill-category">
-              <h3 class="category-title">Développement</h3>
-              <div class="skills-list">
-                <div class="skill-item">
-                  <i class="fas fa-code skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Développement Web</h4>
-                    <p class="skill-desc">HTML, CSS, JavaScript, React, PHP, MySQL</p>
-                  </div>
-                </div>
-                <div class="skill-item">
-                  <i class="fas fa-cogs skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Programmation OOP</h4>
-                    <p class="skill-desc">C++, C#, Java, Unity, architectures modulaires</p>
-                  </div>
-                </div>
-                <div class="skill-item">
-                  <i class="fas fa-database skill-icon"></i>
-                  <div class="skill-info">
-                    <h4 class="skill-name">Analyse de Données</h4>
-                    <p class="skill-desc">Python, R, pandas, numpy, visualisation, statistiques</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="technologies">
-            <h3 class="technologies-title">Technologies</h3>
-            <div class="tech-icons">
-              <div class="tech-icon" title="Python"><i class="fab fa-python"></i></div>
-              <div class="tech-icon" title="JavaScript"><i class="fab fa-js-square"></i></div>
-              <div class="tech-icon" title="Java"><i class="fab fa-java"></i></div>
-              <div class="tech-icon" title="C++"><i class="fas fa-c"></i></div>
-              <div class="tech-icon" title="React"><i class="fab fa-react"></i></div>
-              <div class="tech-icon" title="Git"><i class="fab fa-git-alt"></i></div>
-              <div class="tech-icon" title="Linux"><i class="fab fa-linux"></i></div>
-              <div class="tech-icon" title="Docker"><i class="fab fa-docker"></i></div>
-            </div>
-          </div>
+      </article><article class="slide" aria-roledescription="slide" aria-label="3 / 3">
+        <div class="slide-img"><img src="images/portfolio-researchmate.svg" alt="" width="700" height="400" loading="lazy" decoding="async"></div>
+        <div class="slide-body">
+          <h3>ResearchMate</h3><p class="slide-sub">Assistant documentaire avec RAG et LLM local</p>
+          <p>Questions-réponses sur vos propres documents : ingestion PDF et TXT, embeddings vectoriels, génération augmentée par la recherche et un modèle de langue local via Ollama.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>RAG</li><li>LLM</li><li>Ollama</li></ul>
+          <div class="slide-links"><button type="button" class="btn btn-primary" data-open="researchmate">Étude de cas <span aria-hidden="true">→</span></button><a class="chip-link" href="https://github.com/rouabouhouch/ResearchMate---Intelligent-Document-Assistant" target="_blank" rel="noopener noreferrer">Code<span class="arr" aria-hidden="true">↗</span></a></div>
         </div>
-      </section>
+      </article>
+    </div>
+    <p class="keep"><span aria-hidden="true">↓</span> Continuez pour voir plus de projets</p>
 
-      <section id="projets" class="projets">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Mes Projets</h2>
-            <div class="section-divider"></div>
-            <p class="section-subtitle">Explorez mes réalisations en Intelligence Artificielle et Développement</p>
-          </div>
-          
-          <div class="projects-filter">
-            <button class="filter-btn active" data-filter="all">Tous</button>
-            <button class="filter-btn" data-filter="ai">IA & ML</button>
-            <button class="filter-btn" data-filter="robotique">Robotique</button>
-            <button class="filter-btn" data-filter="web">Web</button>
-            <button class="filter-btn" data-filter="software">Logiciel</button>
-            <button class="filter-btn" data-filter="graphique">Graphique</button>
-          </div>
-          Projet
-          <div class="projects-grid">
-            <div class="project-card" data-category="ai web">
-              <div class="project-image">
-                <img src="images/leafnote.svg" alt="Leafnote - Identification de plantes" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Vision par ordinateur</span>
-                  <span class="project-tag">ONNX Runtime</span>
-                  <span class="project-tag">JavaScript</span>
-                </div>
-                <h3 class="project-title">Leafnote - Identification de plantes</h3>
-                <p class="project-description">Identification de plantes à partir d’une photo, avec trois suggestions issues d’un modèle préentraîné et des descriptions sourcées. L’inférence s’exécute dans le navigateur : les photos restent sur l’appareil, sans compte ni API payante.</p>
-                <div class="project-links">
-                  <a href="https://rouabouhouch.github.io/leafnote-plant-id/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Démo</a>
-                  <a href="https://github.com/rouabouhouch/leafnote-plant-id" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                </div>
-              </div>
-            </div>
+    <div class="more">
+      <div class="more-head"><h3 class="sub-h">Autres projets</h3><span class="more-hint">Survolez pour un aperçu, cliquez pour les détails</span><a class="text-link" href="https://github.com/rouabouhouch" target="_blank" rel="noopener noreferrer">Tous les dépôts<span class="arr" aria-hidden="true">↗</span></a></div>
+      <ol class="more-list">
+        <li><button type="button" class="more-row" data-open="banana-bay" data-preview="images/portfolio-banana-bay.svg">
+          <span class="more-n">04</span>
+          <span class="more-t">Banana Bay</span>
+          <span class="more-s">Île tropicale animée en un seul shader</span>
+          <span class="more-tags">WebGL 2 · GLSL · Procedural shader</span>
+          <span class="more-go" aria-hidden="true">▶</span>
+        </button></li><li><button type="button" class="more-row" data-open="motion2dance" data-preview="images/portfolio-motion2dance.svg">
+          <span class="more-n">05</span>
+          <span class="more-t">Motion2Dance</span>
+          <span class="more-s">Génération d’images de danse guidée par la pose</span>
+          <span class="more-tags">PyTorch · Computer vision · Pose estimation</span>
+          <span class="more-go" aria-hidden="true">▶</span>
+        </button></li><li><button type="button" class="more-row" data-open="robots" data-preview="images/portfolio-autonomous-robot.svg">
+          <span class="more-n">06</span>
+          <span class="more-t">Robots autonomes</span>
+          <span class="more-s">Navigation par vision</span>
+          <span class="more-tags">Python · Computer vision · TCP</span>
+          <span class="more-go" aria-hidden="true">▶</span>
+        </button></li><li><button type="button" class="more-row" data-open="gnn" data-preview="images/portfolio-gnn-link-prediction.svg">
+          <span class="more-n">07</span>
+          <span class="more-t">Prédiction de liens par GNN</span>
+          <span class="more-s">Réseaux de neurones sur graphes, AUC d’environ 0,982</span>
+          <span class="more-tags">PyTorch · GNN · Deep learning</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="rl" data-preview="images/portfolio-reinforcement-learning.svg">
+          <span class="more-n">08</span>
+          <span class="more-t">Agents d’apprentissage par renforcement</span>
+          <span class="more-s">Quatre TP, DQN et plus</span>
+          <span class="more-tags">PyTorch · Reinforcement learning · DQN</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="emotion" data-preview="images/portfolio-emotion-classification.svg">
+          <span class="more-n">09</span>
+          <span class="more-t">Classification d’émotions</span>
+          <span class="more-s">NLP avec réseaux récurrents</span>
+          <span class="more-tags">PyTorch · NLP · RNN</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="aba" data-preview="images/portfolio-aba-reasoning.svg">
+          <span class="more-n">10</span>
+          <span class="more-t">Framework d’argumentation</span>
+          <span class="more-s">Raisonnement ABA et ABA+ en Python</span>
+          <span class="more-tags">Python · Argumentation · ABA+</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="music-rec" data-preview="images/portfolio-music-recommendation.svg">
+          <span class="more-n">11</span>
+          <span class="more-t">Recommandation musicale</span>
+          <span class="more-s">Recommandation personnalisée</span>
+          <span class="more-tags">Python · scikit-learn · Streamlit</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="rpg" data-preview="images/portfolio-tactical-rpg.svg">
+          <span class="more-n">12</span>
+          <span class="more-t">RPG tactique distribué</span>
+          <span class="more-s">Simulation d’agents</span>
+          <span class="more-tags">AI · Agents · Simulation</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="sdf" data-preview="images/portfolio-sdf-world.svg">
+          <span class="more-n">13</span>
+          <span class="more-t">Monde 3D interactif</span>
+          <span class="more-s">Champs de distance signée en GLSL</span>
+          <span class="more-tags">GLSL · SDF · 3D</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="monopoly" data-preview="images/portfolio-monopoly.svg">
+          <span class="more-n">14</span>
+          <span class="more-t">Monopoly en C++</span>
+          <span class="more-s">Jeu de plateau orienté objet</span>
+          <span class="more-tags">C++ · SDL2 · UML</span>
+          <span class="more-go" aria-hidden="true">▶</span>
+        </button></li><li><button type="button" class="more-row" data-open="sokoban" data-preview="images/portfolio-sokoban.svg">
+          <span class="more-n">15</span>
+          <span class="more-t">Sokoban</span>
+          <span class="more-s">Java avec une architecture MVC</span>
+          <span class="more-tags">Java · OOP · MVC</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="pong" data-preview="images/portfolio-pong-ai.svg">
+          <span class="more-n">16</span>
+          <span class="more-t">Pong contre une IA</span>
+          <span class="more-s">Pygame avec un adversaire IA</span>
+          <span class="more-tags">Python · Pygame · AI</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="playlist" data-preview="images/portfolio-playlist-generator.svg">
+          <span class="more-n">17</span>
+          <span class="more-t">Générateur de playlists</span>
+          <span class="more-s">Application web PHP et MySQL</span>
+          <span class="more-tags">PHP · SQL · MySQL</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="data-platform" data-preview="images/portfolio-data-platform.svg">
+          <span class="more-n">18</span>
+          <span class="more-t">Application de gestion de données</span>
+          <span class="more-s">Flask, stockage et visualisation</span>
+          <span class="more-tags">Python · Flask · Data visualisation</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="sales" data-preview="images/portfolio-sales-analytics.svg">
+          <span class="more-n">19</span>
+          <span class="more-t">Analyse des ventes</span>
+          <span class="more-s">Exploration et prévision</span>
+          <span class="more-tags">Python · pandas · Analysis</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="stats-r" data-preview="images/portfolio-statistics-r.svg">
+          <span class="more-n">20</span>
+          <span class="more-t">Statistiques avec R</span>
+          <span class="more-s">Tests, modèles et interprétation</span>
+          <span class="more-tags">R · Statistics · Analysis</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li><li><button type="button" class="more-row" data-open="pomodoro" data-preview="images/portfolio-pomodoro.svg">
+          <span class="more-n">21</span>
+          <span class="more-t">Application Pomodoro</span>
+          <span class="more-s">Minuteur avec suivi des sessions</span>
+          <span class="more-tags">HTML · CSS · JavaScript</span>
+          <span class="more-go" aria-hidden="true">→</span>
+        </button></li>
+      </ol>
+      <div class="preview" aria-hidden="true"><img alt=""></div>
+    </div>
+  </div>
+</section>
 
-            <div class="project-card" data-category="ai web">
-              <div class="project-image">
-                <img src="images/tablewise.svg" alt="Tablewise - Analyse de fichiers CSV" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Analyse de données</span>
-                  <span class="project-tag">Machine Learning</span>
-                  <span class="project-tag">JavaScript</span>
-                </div>
-                <h3 class="project-title">Tablewise - Analyse de fichiers CSV</h3>
-                <p class="project-description">Exploration de fichiers CSV avec statistiques, visualisations et contrôle de qualité des données. Comparaison de modèles et de paramètres, évaluation sur un jeu de test séparé et export de rapports, directement dans le navigateur.</p>
-                <div class="project-links">
-                  <a href="https://rouabouhouch.github.io/tablewise-app/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Démo</a>
-                  <a href="https://github.com/rouabouhouch/tablewise-app" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                </div>
-              </div>
-            </div>
+<section class="sec" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">03 / Compétences</p><h2 id="skills-h">Chaque compétence, <span>avec une preuve.</span></h2><p class="sec-note">Pas de jauges d’auto-évaluation. Chaque compétence renvoie au travail où je l’ai utilisée.</p></header>
+    <div class="filters" role="group" aria-label="Compétence">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" class="filter" data-filter="genai" aria-pressed="false">IA générative</button><button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button><button type="button" class="filter" data-filter="eng" aria-pressed="false">Logiciel &amp; MLOps</button><button type="button" class="filter" data-filter="data" aria-pressed="false">Données</button><button type="button" class="filter" data-filter="graphics" aria-pressed="false">Graphisme</button>
+    </div>
+    <div class="table-wrap">
+      <table class="skills">
+        <thead><tr><th scope="col">Compétence</th><th scope="col">Utilisée dans</th></tr></thead>
+        <tbody>
+          <tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>LLMs &amp; RAG</th><td><a class="ev ev-x" href="#exp-vinci">VINCI Energies</a><button class="ev ev-p" type="button" data-open="researchmate">ResearchMate</button></td></tr><tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>Systèmes multi-agents</th><td><a class="ev ev-x" href="#exp-vinci">VINCI Energies</a><button class="ev ev-p" type="button" data-open="rpg">RPG tactique distribué</button></td></tr><tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>Azure AI Search</th><td><a class="ev ev-x" href="#exp-vinci">VINCI Energies</a></td></tr><tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>Prompt engineering &amp; RLHF</th><td><a class="ev ev-x" href="#exp-outlier">Outlier (Scale AI)</a></td></tr><tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>Évaluation de LLM</th><td><a class="ev ev-x" href="#exp-outlier">Outlier (Scale AI)</a></td></tr><tr data-cat="genai"><th scope="row"><span class="dot dot-genai" aria-hidden="true"></span>Ollama</th><td><button class="ev ev-p" type="button" data-open="researchmate">ResearchMate</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>PyTorch</th><td><button class="ev ev-p" type="button" data-open="gnn">Prédiction de liens par GNN</button><button class="ev ev-p" type="button" data-open="rl">Agents d’apprentissage par renforcement</button><button class="ev ev-p" type="button" data-open="emotion">Classification d’émotions</button><button class="ev ev-p" type="button" data-open="motion2dance">Motion2Dance</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>Réseaux de neurones sur graphes</th><td><button class="ev ev-p" type="button" data-open="gnn">Prédiction de liens par GNN</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>Apprentissage par renforcement</th><td><button class="ev ev-p" type="button" data-open="rl">Agents d’apprentissage par renforcement</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>Vision par ordinateur</th><td><button class="ev ev-p" type="button" data-open="leafnote">Leafnote</button><button class="ev ev-p" type="button" data-open="motion2dance">Motion2Dance</button><button class="ev ev-p" type="button" data-open="robots">Robots autonomes</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>ONNX Runtime</th><td><button class="ev ev-p" type="button" data-open="leafnote">Leafnote</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>NLP</th><td><button class="ev ev-p" type="button" data-open="emotion">Classification d’émotions</button></td></tr><tr data-cat="ml"><th scope="row"><span class="dot dot-ml" aria-hidden="true"></span>scikit-learn</th><td><button class="ev ev-p" type="button" data-open="music-rec">Recommandation musicale</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>Python</th><td><a class="ev ev-x" href="#exp-crnl">Lyon Neuroscience Research Center (CRNL)</a><button class="ev ev-p" type="button" data-open="researchmate">ResearchMate</button><button class="ev ev-p" type="button" data-open="aba">Framework d’argumentation</button><button class="ev ev-p" type="button" data-open="pong">Pong contre une IA</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>C++</th><td><a class="ev ev-x" href="#exp-freelance">Indépendante</a><a class="ev ev-x" href="#exp-outlier">Outlier (Scale AI)</a><button class="ev ev-p" type="button" data-open="monopoly">Monopoly en C++</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>JavaScript</th><td><button class="ev ev-p" type="button" data-open="leafnote">Leafnote</button><button class="ev ev-p" type="button" data-open="tablewise">Tablewise</button><button class="ev ev-p" type="button" data-open="pomodoro">Application Pomodoro</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>Next.js</th><td><a class="ev ev-x" href="#exp-vinci">VINCI Energies</a></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>FastAPI &amp; Streamlit</th><td><button class="ev ev-p" type="button" data-open="researchmate">ResearchMate</button><button class="ev ev-p" type="button" data-open="music-rec">Recommandation musicale</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>Docker &amp; CI/CD</th><td><a class="ev ev-x" href="#exp-vinci">VINCI Energies</a></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>Java (MVC)</th><td><button class="ev ev-p" type="button" data-open="sokoban">Sokoban</button></td></tr><tr data-cat="eng"><th scope="row"><span class="dot dot-eng" aria-hidden="true"></span>PHP &amp; MySQL</th><td><button class="ev ev-p" type="button" data-open="playlist">Générateur de playlists</button></td></tr><tr data-cat="data"><th scope="row"><span class="dot dot-data" aria-hidden="true"></span>Pipelines de données</th><td><a class="ev ev-x" href="#exp-crnl">Lyon Neuroscience Research Center (CRNL)</a><button class="ev ev-p" type="button" data-open="data-platform">Application de gestion de données</button></td></tr><tr data-cat="data"><th scope="row"><span class="dot dot-data" aria-hidden="true"></span>pandas</th><td><button class="ev ev-p" type="button" data-open="sales">Analyse des ventes</button></td></tr><tr data-cat="data"><th scope="row"><span class="dot dot-data" aria-hidden="true"></span>R</th><td><button class="ev ev-p" type="button" data-open="stats-r">Statistiques avec R</button></td></tr><tr data-cat="data"><th scope="row"><span class="dot dot-data" aria-hidden="true"></span>Contrôles de qualité des données</th><td><button class="ev ev-p" type="button" data-open="tablewise">Tablewise</button></td></tr><tr data-cat="graphics"><th scope="row"><span class="dot dot-graphics" aria-hidden="true"></span>WebGL &amp; GLSL</th><td><button class="ev ev-p" type="button" data-open="banana-bay">Banana Bay</button><button class="ev ev-p" type="button" data-open="sdf">Monde 3D interactif</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-            <!-- Banana Bay: animation graphique WebGL -->
-            <div class="project-card" data-category="web graphique">
-              <div class="project-image">
-                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2373d5ec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fbe0a0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22478%22%20cy%3D%2290%22%20r%3D%2248%22%20fill%3D%22%23ffe58a%22%2F%3E%3Cpath%20d%3D%22M0%20265%20Q160%20245%20320%20270%20T640%20265%20V360%20H0%22%20fill%3D%22%2337a9bd%22%2F%3E%3Cellipse%20cx%3D%22310%22%20cy%3D%22286%22%20rx%3D%22208%22%20ry%3D%2262%22%20fill%3D%22%23f4d185%22%2F%3E%3Cpath%20d%3D%22M300%20258%20Q315%20156%20365%20105%22%20fill%3D%22none%22%20stroke%3D%22%238d5438%22%20stroke-width%3D%2218%22%2F%3E%3Cpath%20d%3D%22M365%20105%20Q302%2065%20245%20100%20Q310%20108%20365%20105%20M365%20105%20Q392%2035%20470%2052%20Q416%2071%20365%20105%20M365%20105%20Q424%20110%20450%20160%20Q396%20136%20365%20105%20M365%20105%20Q326%2035%20340%2022%20Q354%2072%20365%20105%22%20fill%3D%22%23257b50%22%2F%3E%3Cg%20fill%3D%22%23754d38%22%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22272%22%20r%3D%2221%22%2F%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22292%22%20r%3D%2221%22%2F%3E%3Ccircle%20cx%3D%22406%22%20cy%3D%22270%22%20r%3D%2221%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f4bd52%22%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22280%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22300%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22406%22%20cy%3D%22278%22%20r%3D%2213%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2232%22%20y%3D%2256%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2240%22%20fill%3D%22%2312566a%22%3EBANANA%20BAY%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Banana Bay : île tropicale animée avec trois singes" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">WebGL 2</span>
-                  <span class="project-tag">GLSL</span>
-                  <span class="project-tag">Shader procédural</span>
-                </div>
-                <h3 class="project-title">Banana Bay - Île tropicale animée</h3>
-                <p class="project-description">
-                  Scène tropicale créée entièrement avec un fragment shader procédural : trois singes animés ramassent des bananes. Animation interactive avec contrôle de vitesse, pause et déplacement du soleil.
-                </p>
-                <div class="project-links">
-                  <a href="https://rouabouhouch.github.io/banana-bay/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt"></i> Démo</a>
-                  <a href="https://github.com/rouabouhouch/banana-bay" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> Code</a>
-                </div>
-              </div>
-            </div>
+<section class="sec sec-tint" id="roles" aria-labelledby="roles-h">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">04 / Rôles</p><h2 id="roles-h">Où je m’intègre <span>dans votre équipe.</span></h2><p class="sec-note">Retournez une carte pour voir les preuves</p></header>
+    <ul class="flips flips-4">
+      <li class="flip reveal">
+        <button type="button" class="flip-btn" aria-pressed="false" aria-label="Retourner: Ingénieure IA générative">
+          <span class="flip-in">
+            <span class="face front"><span class="face-n">01</span><span class="face-t">Ingénieure IA générative</span><span class="face-p">Des systèmes LLM et RAG avec des sources vérifiables.</span><span class="face-cue">Retourner ↻</span></span>
+            <span class="face back"><span class="face-t">Ingénieure IA générative</span><span class="face-list"><span>Cœur IA de Chatway chez VINCI Energies : pipelines LLM et RAG multi-agents avec traçabilité des sources.</span><span>ResearchMate : questions-réponses sur documents avec embeddings et LLM local.</span><span>Évaluation de code C++ généré par IA pour Outlier (Scale AI).</span></span></span>
+          </span>
+        </button>
+      </li><li class="flip reveal">
+        <button type="button" class="flip-btn" aria-pressed="false" aria-label="Retourner: Ingénieure machine learning">
+          <span class="flip-in">
+            <span class="face front"><span class="face-n">02</span><span class="face-t">Ingénieure machine learning</span><span class="face-p">Des modèles entraînés, mesurés et livrés là où on les utilise.</span><span class="face-cue">Retourner ↻</span></span>
+            <span class="face back"><span class="face-t">Ingénieure machine learning</span><span class="face-list"><span>Prédiction de liens par GNN avec une AUC d’environ 0,982.</span><span>Agents d’apprentissage par renforcement (DQN) en PyTorch.</span><span>Leafnote fait tourner un modèle de vision ONNX entièrement dans le navigateur.</span></span></span>
+          </span>
+        </button>
+      </li><li class="flip reveal">
+        <button type="button" class="flip-btn" aria-pressed="false" aria-label="Retourner: Développeuse IA full-stack">
+          <span class="flip-in">
+            <span class="face front"><span class="face-n">03</span><span class="face-t">Développeuse IA full-stack</span><span class="face-p">Le produit autour du modèle : interface, API, déploiement.</span><span class="face-cue">Retourner ↻</span></span>
+            <span class="face back"><span class="face-t">Développeuse IA full-stack</span><span class="face-list"><span>Full-stack et DevOps avec Next.js, Docker et CI/CD chez VINCI Energies.</span><span>Tablewise et Leafnote : des applications complètes dans le navigateur, sans backend.</span><span>Trois ans de C++ en freelance, du besoin au déploiement.</span></span></span>
+          </span>
+        </button>
+      </li><li class="flip reveal">
+        <button type="button" class="flip-btn" aria-pressed="false" aria-label="Retourner: Ingénieure données et recherche">
+          <span class="flip-in">
+            <span class="face front"><span class="face-n">04</span><span class="face-t">Ingénieure données et recherche</span><span class="face-p">Des pipelines qui rendent les données de recherche exploitables.</span><span class="face-cue">Retourner ↻</span></span>
+            <span class="face back"><span class="face-t">Ingénieure données et recherche</span><span class="face-list"><span>Pipelines Python et plateforme pour des données neurobiologiques au CRNL.</span><span>Analyse statistique en R et prévision des ventes avec pandas.</span></span></span>
+          </span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
 
-            <!-- Projets de Master en IA -->
-            <div class="project-card" data-category="ai web">
-              <div class="project-image">
-                <img src="images/researchmate.png" alt="ResearchMate: Intelligent Document Assistant" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">FastAPI</span>
-                  <span class="project-tag">Streamlit</span>
-                  <span class="project-tag">RAG</span>
-                  <span class="project-tag">LLM</span>
-                  <span class="project-tag">Ollama</span>
-                </div>
-                <h3 class="project-title">ResearchMate - Assistant Intelligent de Documents</h3>
-                <p class="project-description">
-                  Application intelligente permettant de charger des documents (PDF/TXT) et d'interagir avec eux via des requêtes en langage naturel. 
-                  Combinaison de moteur RAG, embeddings vectoriels et LLM local pour générer des réponses contextuelles.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/ResearchMate---Intelligent-Document-Assistant" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
+<section class="sec" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">05 / Parcours</p><h2 id="exp-h">Expérience <span>et formation.</span></h2></header>
+    <ol class="timeline">
+      <li class="tl-item reveal" id="exp-reforge">
+        <div class="tl-when">Déc. 2026 – aujourd’hui <span class="now-pill">Actuel</span></div>
+        <div class="tl-body"><h3>Équipe IA</h3><p class="tl-org">Reforge Recruitment &amp; Consultancy · Groningen</p><p>Arrivée dans l’équipe IA en décembre 2026.</p></div>
+      </li><li class="tl-item reveal" id="exp-vinci">
+        <div class="tl-when">Mars 2026 – 2026</div>
+        <div class="tl-body"><h3>Stagiaire ingénieure IA</h3><p class="tl-org">VINCI Energies · Mobility (Smart Solutions)</p><p>Construction du cœur IA de Chatway avec des pipelines LLM et RAG multi-agents pour l’analyse d’exigences industrielles : recherche sémantique, traçabilité des sources et rapports structurés. Intégration de capacités GenAI dans SmartTest, et workflows full-stack et DevOps.</p><ul class="tags"><li>LLM / RAG</li><li>Azure AI Search</li><li>Multi-agent</li><li>Next.js</li><li>Docker / CI-CD</li></ul></div>
+      </li><li class="tl-item reveal" id="exp-outlier">
+        <div class="tl-when">Sept. 2024 – janv. 2026</div>
+        <div class="tl-body"><h3>Prompt engineer IA · Freelance</h3><p class="tl-org">Outlier (Scale AI) · Remote</p><p>Conception de prompts, évaluation de code C++ généré par IA et retours techniques pour améliorer le raisonnement, la justesse et la fiabilité des modèles de langue.</p><ul class="tags"><li>RLHF</li><li>Prompt engineering</li><li>C++</li><li>LLM evaluation</li></ul></div>
+      </li><li class="tl-item reveal" id="exp-crnl">
+        <div class="tl-when">Avr. – août 2024</div>
+        <div class="tl-body"><h3>Stagiaire IA et analyse de données</h3><p class="tl-org">Lyon Neuroscience Research Center (CRNL)</p><p>Conception de pipelines de données en Python et d’une plateforme pour consolider, valider, analyser et visualiser des données neurobiologiques pour les équipes de recherche.</p><ul class="tags"><li>Python</li><li>Data engineering</li><li>Machine learning</li></ul></div>
+      </li><li class="tl-item reveal" id="exp-freelance">
+        <div class="tl-when">Sept. 2020 – juin 2023</div>
+        <div class="tl-body"><h3>Développeuse C++ freelance</h3><p class="tl-org">Indépendante · À distance</p><p>Livraison d’applications C++ sur mesure, d’outils d’automatisation et de composants optimisés, du recueil du besoin aux tests et au déploiement.</p><ul class="tags"><li>C++</li><li>OOP</li><li>STL</li></ul></div>
+      </li>
+    </ol>
+    <h3 class="sub-h edu-h">Formation, langues et certificat</h3>
+    <ul class="flips flips-edu">
+      <li class="edu-card reveal"><span class="edu-kind">Formation</span><span class="edu-t">Master Intelligence Artificielle</span><span class="edu-s">Université Claude Bernard Lyon 1</span><span class="edu-w">2024–2026</span></li><li class="edu-card reveal"><span class="edu-kind">Socle</span><span class="edu-t">Licence Informatique</span><span class="edu-s">Université Claude Bernard Lyon 1</span><span class="edu-w">2024</span></li><li class="edu-card reveal"><span class="edu-kind">Certificat</span><span class="edu-t">TOEIC Listening &amp; Reading</span><span class="edu-s">Score 975 / 990 · anglais C1</span><span class="edu-w">ETS</span></li><li class="edu-card reveal"><span class="edu-kind">Langues</span><span class="edu-t">Anglais · français · arabe</span><span class="edu-s">Anglais C1, néerlandais A1</span></li>
+    </ul>
+  </div>
+</section>
 
-            <div class="project-card" data-category="ai robotique">
-              <div class="project-image">
-                <img src="images/product17.png" alt="Motion2Dance: Pose-Guided Human Dance Image Generation" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Computer Vision</span>
-                  <span class="project-tag">Deep Learning</span>
-                  <span class="project-tag">Pose Estimation</span>
-                  <span class="project-tag">Image Generation</span>
-                  <span class="project-tag">Generative Models</span>
-                  <span class="project-tag">GAN</span>
-                  <span class="project-tag">PyTorch</span>
-                  <span class="project-tag">Motion Transfer</span>
-                </div>
-                
-                <h3 class="project-title">Transfert de mouvement et génération d’images de danse guidée par la pose</h3>
-                <p class="project-description">
-                  Génération d’animations de danse par transfert de mouvement basé sur la pose, combinant vision par ordinateur, réseaux neuronaux et GAN 
-                  pour produire des images réalistes à partir de mouvements humains.
-                </p>
-                
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/image.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                  <a href="https://youtu.be/JIyQFqSxvso" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-video"></i> Vidéos
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card" data-category="ai robotique">
-              <div class="project-image">
-                <img src="images/product11.png" alt="Robots Autonomes" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Vision</span>
-                  <span class="project-tag">TCP</span>
-                </div>
-                <h3 class="project-title">Robots Autonomes & Navigation par Vision</h3>
-                <p class="project-description">
-                  Développement en équipe de robots autonomes dotés d'une navigation basée sur la vision, 
-                  communication TCP et contrôle de mouvement via Python. Système multi-agents coordonnés.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Thomas-aub/Hungry_Hungry_Hippos_Robots/tree/image_analysis" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                  <a href="https://www.youtube.com/watch?v=C2pXi4mY1Jo" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-video"></i> Vidéos
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product12.png" alt="Framework Argumentatif" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Argumentation</span>
-                  <span class="project-tag">ABA+</span>
-                </div>
-                <h3 class="project-title">Framework de Raisonnement Argumentatif (ABA/ABA+)</h3>
-                <p class="project-description">
-                  Conception d'un framework Python modulaire pour l'argumentation basée sur les hypothèses. 
-                  Génération automatique d'arguments, calcul d'attaques et visualisation interactive.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Continuous-Assessment-Report-Reasoning-and-Argumentation-Frameworks-in-AI.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                 
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product13.png" alt="Système de Recommandation" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">scikit-learn</span>
-                  <span class="project-tag">Streamlit</span>
-                </div>
-                <h3 class="project-title">Système de Recommandation Musicale</h3>
-                <p class="project-description">
-                  Moteur de recommandation par contenu utilisant clustering K-Means et similarité cosinus. 
-                  Application interactive Streamlit avec API Spotify pour l'exploration musicale.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Sys-recommendation.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-  
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product14.png" alt="GNN Prédiction de Liens" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">PyTorch</span>
-                  <span class="project-tag">GNN</span>
-                  <span class="project-tag">Deep Learning</span>
-                </div>
-                <h3 class="project-title">Projet GNN 2025 - Prédiction de Liens</h3>
-                <p class="project-description">
-                  Auto-encodeur variationnel sur graphe (VGAE-GCN) pour la prédiction de liens dans un réseau aéroportuaire mondial. 
-                  Performance : AUC ≈ 0.982.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/gnn.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                  <a href="https://drive.google.com/file/d/1_Z48kCdSyJFWQ2GsZvTSo5mglwcll0Cq/view" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-file-pdf"></i> Rapport
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product15.png" alt="Classification d'Émotions" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">PyTorch</span>
-                  <span class="project-tag">NLP</span>
-                  <span class="project-tag">RNN</span>
-                </div>
-                <h3 class="project-title">Classification d'Émotions (NLP)</h3>
-                <p class="project-description">
-                  Classificateur de texte basé sur RNN avec pipeline NLP complet : tokenisation, vocabulaire, 
-                  encodage one-hot et padding. Précision de 67% sur les tests.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/projetnlp.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product16.png" alt="Apprentissage par Renforcement" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">PyTorch</span>
-                  <span class="project-tag">RL</span>
-                  <span class="project-tag">DQN</span>
-                </div>
-                <h3 class="project-title">Agents d'Apprentissage par Renforcement</h3>
-                <p class="project-description">
-                  Agents RL pour CartPole et LunarLander : REINFORCE, DQN, exploration epsilon-greedy, 
-                  replay buffer et réseaux cibles. Implémentation complète sous PyTorch.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp1-atraoui.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                  <a href="https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp2-atraoui-bouhouch-tp2.git" 
-                  target="_blank" 
-                  class="project-link">
-                 <i class="fab fa-github"></i> Code
-               </a>
-               <a href="https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp3-bouhouch-atraoui-tp3.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-               </a>
-               <a href="https://github.com/M2IA-UCBL1/tpreinforce-bouhouch-atraoui-tp4.git" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-               </a>
-            
-                
-                </div>
-              </div>
-            </div>
-            
-            <!-- Projets de Licence -->
-            <div class="project-card" data-category="ai robotique">
-              <div class="project-image">
-                <img src="images/product6.png" alt="Simulation RPG Tactique" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">IA</span>
-                  <span class="project-tag">Agents</span>
-                  <span class="project-tag">Simulation</span>
-                </div>
-                <h3 class="project-title">Simulation de RPG Tactique Distribué</h3>
-                <p class="project-description">
-                  Moteur de jeu de rôle tactique simulant des agents autonomes. Implémentation de stratégies 
-                  individuelles et collectives dans un environnement dynamique multi-agents.
-                </p>
-                <div class="project-links">
-                  <a href="https://forge.univ-lyon1.fr/p2314124/lifprojet" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-code"></i> Code
-                  </a>
-                  <a href="https://www.canva.com/design/DAGCSaPSjKQ/Zy8kiVIFtdeB4qIkTXdWDQ/edit?utm_content=DAGCSaPSjKQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-youtube"></i> Présentation
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="graphique">
-              <div class="project-image">
-                <img src="images/product3.png" alt="Monde 3D SDF/GLSL" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">GLSL</span>
-                  <span class="project-tag">SDF</span>
-                  <span class="project-tag">3D</span>
-                </div>
-                <h3 class="project-title">Monde Interactif 3D (SDF/GLSL)</h3>
-                <p class="project-description">
-                  Création d'un univers immersif en 3D utilisant des fonctions de distance signées (SDF) 
-                  et des shaders GLSL. Rendu temps réel avec animations et effets visuels avancés.
-                </p>
-                <div class="project-links">
-             
-                  <a href="https://www.shadertoy.com/view/DsKSWz" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-eye"></i> Prévisualisation et Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="software">
-              <div class="project-image">
-                <img src="images/product2.png" alt="Monopoly C++" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">C++</span>
-                  <span class="project-tag">SDL2</span>
-                  <span class="project-tag">UML</span>
-                </div>
-                <h3 class="project-title">Jeu de Monopoly (C++)</h3>
-                <p class="project-description">
-                  Version informatique complète du jeu Monopoly développée en C++ avec la bibliothèque SDL2. 
-                  Architecture logicielle robuste avec gestion graphique et logique de jeu avancée.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Monopoy" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                  <a href="https://www.youtube.com/watch?v=wLCoDOVFmoc&list=PLvEUWy29bijDN5Fpw8_gCQV-vYirbHVCT" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-youtube"></i> Démo Complète
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="software">
-              <div class="project-image">
-                <img src="images/product7.png" alt="Sokoban Java" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Java</span>
-                  <span class="project-tag">OOP</span>
-                  <span class="project-tag">MVC</span>
-                </div>
-                <h3 class="project-title">Sokoban (Java MVC)</h3>
-                <p class="project-description">
-                  Implémentation du jeu Sokoban en Java suivant l'architecture Modèle-Vue-Contrôleur. 
-                  Gestion avancée des niveaux, interface graphique et algorithmes de résolution.
-                </p>
-                <div class="project-links">
-                  <a href="https://forge.univ-lyon1.fr/p2001434/sokoban" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-code"></i> Code
-                  </a>
-                  <a href="https://drive.google.com/file/d/118vvhNPbHh6zuUAl9zlxDcuYtCMIWmoQ/view" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-file-pdf"></i> Rapport
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="web">
-              <div class="project-image">
-                <img src="images/product1.png" alt="Gestion Playlists" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">PHP</span>
-                  <span class="project-tag">SQL</span>
-                  <span class="project-tag">MySQL</span>
-                </div>
-                <h3 class="project-title">Générateur de Playlists Personnalisées</h3>
-                <p class="project-description">
-                  Application web complète de gestion de playlists musicales avec base de données SQL. 
-                  Interface utilisateur intuitive, gestion des comptes et recommandations personnalisées.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Syst-me-de-Gestion-de-Playlists-Musicales" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Projets Personnels Additionnels -->
-            <div class="project-card" data-category="web">
-              <div class="project-image">
-                <img src="images/product10.png" alt="Application Web Gestion Données" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Flask</span>
-                  <span class="project-tag">DataViz</span>
-                </div>
-                <h3 class="project-title">Application Web de Gestion et Visualisation de Données</h3>
-                <p class="project-description">
-                  Application complète pour télécharger, analyser et visualiser des fichiers Excel. 
-                  Génération de statistiques, gestion des valeurs manquantes et préparation pour l'IA.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Application-Web-de-Gestion-et-Visualisation-de-Donn-es/tree/master" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="software">
-              <div class="project-image">
-                <img src="images/product9.png" alt="Pong IA" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Pygame</span>
-                  <span class="project-tag">IA</span>
-                </div>
-                <h3 class="project-title">Jeu de Pong contre IA</h3>
-                <p class="project-description">
-                  Implémentation du jeu classique Pong avec une IA intelligente en adversaire. 
-                  Gameplay dynamique avec augmentation progressive de la difficulté.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Pong" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product8.png" alt="Analyse Ventes" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">pandas</span>
-                  <span class="project-tag">Analyse</span>
-                </div>
-                <h3 class="project-title">Analyse Dynamique des Ventes</h3>
-                <p class="project-description">
-                  Analyse complète de données de ventes synthétiques : corrélations, tendances mensuelles, 
-                  segmentation client et modélisation prédictive des prix. Insights business avancés.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Analyse-Dynamique-des-Ventes-Exploration-et-Pr-vision" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="ai">
-              <div class="project-image">
-                <img src="images/product4.png" alt="Projet Statistique" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">R</span>
-                  <span class="project-tag">Statistiques</span>
-                  <span class="project-tag">Analyse</span>
-                </div>
-                <h3 class="project-title">Projet Statistique Avancé avec R</h3>
-                <p class="project-description">
-                  Analyse statistique complète avec R : visualisation de données, tests statistiques, 
-                  modélisation et interprétation des résultats pour la prise de décision.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Stats-with-R/blob/main/stats.pdf" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fas fa-file-pdf"></i> Rapport
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="project-card" data-category="web">
-              <div class="project-image">
-                <img src="images/product5.png" alt="Application Pomodoro" loading="lazy">
-              </div>
-              <div class="project-content">
-                <div class="project-tags">
-                  <span class="project-tag">HTML</span>
-                  <span class="project-tag">CSS</span>
-                  <span class="project-tag">JavaScript</span>
-                </div>
-                <h3 class="project-title">Application Pomodoro Productivité</h3>
-                <p class="project-description">
-                  Application web pour la gestion du temps avec technique Pomodoro. 
-                  Chronomètre intelligent, compteur de sessions et système de récompenses.
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/rouabouhouch/Pomodoro" 
-                     target="_blank" 
-                     class="project-link">
-                    <i class="fab fa-github"></i> Code
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Carte "Plus de Projets" -->
-            <div class="project-card more-projects">
-              <div class="more-content">
-                <i class="fas fa-plus"></i>
-                <h3>Et bien plus...</h3>
-                <p>Découvrez tous mes projets complets sur GitHub</p>
-                <a href="https://github.com/rouabouhouch" target="_blank" class="btn btn-outline">
-                  <i class="fab fa-github"></i> Explorer GitHub
-                </a>
-                <p class="more-stats">
-                  <span>25+ Projets</span> • 
-                  <span>10+ Technologies</span> • 
-                  <span>3+ Années d'expérience</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="contact">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Contactez-moi</h2>
-            <div class="section-divider"></div>
-            <p class="section-subtitle">Ouverte aux opportunités à temps plein en ingénierie IA</p>
-          </div>
-          
-          <div class="contact-content">
-            <div class="contact-info">
-              <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <div>
-                  <h3>Email</h3>
-                  <a href="mailto:rouabouhouch777@gmail.com">rouabouhouch777@gmail.com</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <i class="fab fa-github"></i>
-                <div>
-                  <h3>GitHub</h3>
-                  <a href="https://github.com/rouabouhouch" target="_blank">github.com/rouabouhouch</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <i class="fas fa-map-marker-alt"></i>
-                <div>
-                  <h3>Localisation</h3>
-                  <p>Groningen, Pays-Bas</p>
-                </div>
-              </div>
-            </div>
-            
-            <form id="contact-form" 
-                  action="https://formsubmit.co/dff13b48ee4daa06201a3ae9a93f1d27" 
-                  method="POST"
-                  class="contact-form">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_next" value="https://rouabouhouch.github.io/portfolio/success.html">
-              
-              <div class="form-group">
-                <label for="name">Nom *</label>
-                <input type="text" id="name" name="name" required placeholder="Votre nom">
-              </div>
-              
-              <div class="form-group">
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" required placeholder="votre@email.com">
-              </div>
-              
-              <div class="form-group">
-                <label for="subject">Sujet</label>
-                <input type="text" id="subject" name="subject" placeholder="Sujet du message">
-              </div>
-              
-              <div class="form-group">
-                <label for="message">Message *</label>
-                <textarea id="message" name="message" rows="5" required placeholder="Votre message..."></textarea>
-              </div>
-              
-              <button type="submit" class="btn btn-primary">
-                <i class="fas fa-paper-plane"></i> Envoyer le message
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <span class="logo-text">RB</span>
-            <p>Ingénieure en IA & Développeuse Full Stack</p>
-          </div>
-          
-          <div class="footer-links">
-            <a href="#hero">Accueil</a>
-            <a href="#about">À Propos</a>
-            <a href="#competences">Compétences</a>
-            <a href="#projets">Projets</a>
-            <a href="#contact">Contact</a>
-          </div>
-          
-          <div class="footer-social">
-            <a href="https://github.com/rouabouhouch" target="_blank" aria-label="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/roua-bouhouch" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="mailto:rouabouhouch777@gmail.com" aria-label="Email">
-              <i class="fas fa-envelope"></i>
-            </a>
-          </div>
-        </div>
-        
-        <div class="footer-bottom">
-          <p>&copy; <span id="current-year"></span> Roua Bouhouch. Tous droits réservés.</p>
-          <p>Portfolio réalisé avec ❤️</p>
-        </div>
+<section class="sec sec-tint" id="cv" aria-labelledby="cv-h">
+  <div class="wrap cv-grid">
+    <div>
+      <p class="kicker">06 / CV</p><h2 id="cv-h">Demandez-moi <span>mon CV.</span></h2>
+      <p class="cv-text">J’envoie mon CV par e-mail pour que ce soit toujours la version à jour. Choisissez une langue, l’e-mail est prêt à partir.</p>
+      <fieldset class="seg">
+        <legend>Langue du CV</legend>
+        <label><input type="radio" name="cvlang" value="en"><span>English</span></label>
+        <label><input type="radio" name="cvlang" value="fr" checked><span>Français</span></label>
+      </fieldset>
+      <div class="cv-actions">
+        <a class="btn btn-primary cv-mail" href="mailto:rouabouhouch777@gmail.com?subject=Demande%20de%20CV%20(fran%C3%A7ais)&amp;body=Bonjour%20Roua%2C%0A%0APourriez-vous%20m%E2%80%99envoyer%20votre%20CV%20en%20fran%C3%A7ais%20%3F%0A%0AMerci%2C%0A">Demander par e-mail <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/roua-bouhouch" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arr" aria-hidden="true">↗</span></a>
       </div>
-    </footer>
+      <div class="copy-row"><code class="email">rouabouhouch777@gmail.com</code><button type="button" class="copy" data-copy="rouabouhouch777@gmail.com">Copier l’e-mail</button><span class="copy-status" role="status"></span></div>
+    </div>
+    <figure class="qr"><img src="images/qr-linkedin.svg" alt="QR code: https://www.linkedin.com/in/roua-bouhouch" width="180" height="180"><figcaption>Scannez pour ouvrir mon LinkedIn</figcaption></figure>
+  </div>
+</section>
 
-    <script>
-      // Set current year in footer
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
-  </body>
+<section class="sec sec-dark talk" id="contact" aria-labelledby="talk-h">
+  <div class="wrap">
+    <p class="kicker">07 / Contact</p>
+    <h2 id="talk-h" class="talk-h">Parlons-<span>en.</span></h2>
+    <p class="talk-text">Une question sur un projet, un échange technique, ou un sujet IA sur lequel vous travaillez : ma boîte est ouverte.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:rouabouhouch777@gmail.com">M’écrire <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#cv">Recevoir mon CV</a>
+    </div>
+    <dl class="details">
+      <div><dt>Lieu</dt><dd>Groningue, Pays-Bas</dd></div>
+      <div><dt>Langues</dt><dd>Anglais, français, arabe, néerlandais (A1)</dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:rouabouhouch777@gmail.com">rouabouhouch777@gmail.com</a></dd></div>
+      <div><dt>Ailleurs</dt><dd><a href="https://github.com/rouabouhouch" target="_blank" rel="noopener noreferrer">GitHub<span class="arr" aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/roua-bouhouch" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arr" aria-hidden="true">↗</span></a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Roua Bouhouch · Groningue, Pays-Bas</p>
+    <ul>
+      <li><a href="https://github.com/rouabouhouch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/roua-bouhouch" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="ai.html">Faits pour assistants IA</a></li>
+      <li><a href="#top">Retour en haut ↑</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="case" aria-labelledby="case-t">
+  <div class="case-in">
+    <header class="case-head">
+      <div><p class="kicker case-sub"></p><h2 id="case-t"></h2></div>
+      <button type="button" class="round case-x" aria-label="Fermer">✕</button>
+    </header>
+    <div class="case-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="details">Détails</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="watch">▶ Le voir tourner</button>
+    </div>
+    <div class="case-panel" data-panel="details"><img class="case-img" alt=""><p class="case-desc"></p><ul class="tags case-tags"></ul><div class="case-links"></div></div>
+    <div class="case-panel" data-panel="watch" hidden><div class="frame"></div><p class="case-note">Démo en direct chargée depuis sa propre page. Ouvrez-la dans un nouvel onglet pour la version complète. <a class="case-open" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet<span class="arr" aria-hidden="true">↗</span></a></p></div>
+  </div>
+</dialog>
+
+<script type="application/json" id="site-data">{"lang":"fr","projects":{"leafnote":{"title":"Leafnote","sub":"Identification de plantes dans le navigateur","desc":"Identification d’une plante à partir d’une photo, avec trois suggestions du modèle et des descriptions sourcées. L’inférence tourne dans le navigateur : aucune photo n’est envoyée, aucun compte n’est requis.","tags":["Computer vision","ONNX Runtime","JavaScript"],"img":"images/portfolio-leafnote.svg","embed":"https://rouabouhouch.github.io/leafnote-plant-id/","links":[{"url":"https://rouabouhouch.github.io/leafnote-plant-id/","label":"Démo"},{"url":"https://github.com/rouabouhouch/leafnote-plant-id","label":"Code"}]},"tablewise":{"title":"Tablewise","sub":"Analyse de CSV et entraînement de modèles dans le navigateur","desc":"Explorer des fichiers CSV avec des statistiques descriptives, des visualisations et des contrôles de qualité. Comparer des modèles sur un jeu de test séparé et exporter des rapports, le tout dans le navigateur.","tags":["Data analysis","Machine learning","JavaScript"],"img":"images/portfolio-tablewise.svg","embed":"https://rouabouhouch.github.io/tablewise-app/","links":[{"url":"https://rouabouhouch.github.io/tablewise-app/","label":"Démo"},{"url":"https://github.com/rouabouhouch/tablewise-app","label":"Code"}]},"researchmate":{"title":"ResearchMate","sub":"Assistant documentaire avec RAG et LLM local","desc":"Questions-réponses sur vos propres documents : ingestion PDF et TXT, embeddings vectoriels, génération augmentée par la recherche et un modèle de langue local via Ollama.","tags":["Python","FastAPI","Streamlit","RAG","LLM","Ollama"],"img":"images/portfolio-researchmate.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/ResearchMate---Intelligent-Document-Assistant","label":"Code"}]},"banana-bay":{"title":"Banana Bay","sub":"Île tropicale animée en un seul shader","desc":"Une scène WebGL interactive dessinée entièrement par un fragment shader procédural. Trois singes animés ramassent des bananes, avec des réglages de vitesse, de pause et de position du soleil.","tags":["WebGL 2","GLSL","Procedural shader"],"img":"images/portfolio-banana-bay.svg","embed":"https://rouabouhouch.github.io/banana-bay/","links":[{"url":"https://rouabouhouch.github.io/banana-bay/","label":"Démo"},{"url":"https://github.com/rouabouhouch/banana-bay","label":"Code"}]},"motion2dance":{"title":"Motion2Dance","sub":"Génération d’images de danse guidée par la pose","desc":"Génération d’images de danse guidée par la pose et transfert de mouvement par deep learning.","tags":["PyTorch","Computer vision","Pose estimation","GAN","Motion transfer"],"img":"images/portfolio-motion2dance.svg","embed":"https://www.youtube-nocookie.com/embed/JIyQFqSxvso","links":[{"url":"https://github.com/rouabouhouch/image","label":"Code"},{"url":"https://youtu.be/JIyQFqSxvso","label":"Vidéo"}]},"robots":{"title":"Robots autonomes","sub":"Navigation par vision","desc":"Navigation de robots autonomes et expériences de vision par ordinateur, avec analyse d’image et communication TCP.","tags":["Python","Computer vision","TCP"],"img":"images/portfolio-autonomous-robot.svg","embed":"https://www.youtube-nocookie.com/embed/C2pXi4mY1Jo","links":[{"url":"https://github.com/Thomas-aub/Hungry_Hungry_Hippos_Robots/tree/image_analysis","label":"Code"},{"url":"https://www.youtube.com/watch?v=C2pXi4mY1Jo","label":"Vidéo"}]},"gnn":{"title":"Prédiction de liens par GNN","sub":"Réseaux de neurones sur graphes, AUC d’environ 0,982","desc":"Projet de réseau de neurones sur graphes pour la prédiction de liens, avec une AUC d’environ 0,982.","tags":["PyTorch","GNN","Deep learning"],"img":"images/portfolio-gnn-link-prediction.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/gnn","label":"Code"},{"url":"https://drive.google.com/file/d/1_Z48kCdSyJFWQ2GsZvTSo5mglwcll0Cq/view","label":"Rapport"}]},"rl":{"title":"Agents d’apprentissage par renforcement","sub":"Quatre TP, DQN et plus","desc":"Agents d’apprentissage par renforcement entraînés et évalués avec PyTorch, sur quatre TP.","tags":["PyTorch","Reinforcement learning","DQN"],"img":"images/portfolio-reinforcement-learning.svg","embed":null,"links":[{"url":"https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp1-atraoui","label":"Code 1"},{"url":"https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp2-atraoui-bouhouch-tp2","label":"Code 2"},{"url":"https://github.com/M2IA-UCBL1/2025-m2ia-intagents-tp3-bouhouch-atraoui-tp3","label":"Code 3"},{"url":"https://github.com/M2IA-UCBL1/tpreinforce-bouhouch-atraoui-tp4","label":"Code 4"}]},"emotion":{"title":"Classification d’émotions","sub":"NLP avec réseaux récurrents","desc":"Modèle de traitement du langage qui classe les émotions dans un texte.","tags":["PyTorch","NLP","RNN"],"img":"images/portfolio-emotion-classification.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/projetnlp","label":"Code"}]},"aba":{"title":"Framework d’argumentation","sub":"Raisonnement ABA et ABA+ en Python","desc":"Framework Python modulaire pour l’argumentation à base d’hypothèses (ABA et ABA+), qui modélise l’inférence et le raisonnement.","tags":["Python","Argumentation","ABA+"],"img":"images/portfolio-aba-reasoning.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Continuous-Assessment-Report-Reasoning-and-Argumentation-Frameworks-in-AI","label":"Code"}]},"music-rec":{"title":"Recommandation musicale","sub":"Recommandation personnalisée","desc":"Système de recommandation musicale à partir des préférences des utilisateurs.","tags":["Python","scikit-learn","Streamlit"],"img":"images/portfolio-music-recommendation.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Sys-recommendation","label":"Code"}]},"rpg":{"title":"RPG tactique distribué","sub":"Simulation d’agents","desc":"Simulation de jeu de rôle tactique distribuée, avec des agents logiciels coordonnés.","tags":["AI","Agents","Simulation"],"img":"images/portfolio-tactical-rpg.svg","embed":null,"links":[{"url":"https://forge.univ-lyon1.fr/p2314124/lifprojet","label":"Code"},{"url":"https://www.canva.com/design/DAGCSaPSjKQ/Zy8kiVIFtdeB4qIkTXdWDQ/edit?utm_content=DAGCSaPSjKQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton","label":"Présentation"}]},"sdf":{"title":"Monde 3D interactif","sub":"Champs de distance signée en GLSL","desc":"Monde 3D interactif construit avec des champs de distance signée et des shaders GLSL.","tags":["GLSL","SDF","3D"],"img":"images/portfolio-sdf-world.svg","embed":null,"links":[{"url":"https://www.shadertoy.com/view/DsKSWz","label":"Démo"}]},"monopoly":{"title":"Monopoly en C++","sub":"Jeu de plateau orienté objet","desc":"Implémentation orientée objet d’un Monopoly en C++ avec SDL2.","tags":["C++","SDL2","UML"],"img":"images/portfolio-monopoly.svg","embed":"https://www.youtube-nocookie.com/embed/wLCoDOVFmoc","links":[{"url":"https://github.com/rouabouhouch/Monopoy","label":"Code"},{"url":"https://www.youtube.com/watch?v=wLCoDOVFmoc&list=PLvEUWy29bijDN5Fpw8_gCQV-vYirbHVCT","label":"Vidéo"}]},"sokoban":{"title":"Sokoban","sub":"Java avec une architecture MVC","desc":"Jeu de réflexion Sokoban en Java avec une architecture MVC.","tags":["Java","OOP","MVC"],"img":"images/portfolio-sokoban.svg","embed":null,"links":[{"url":"https://forge.univ-lyon1.fr/p2001434/sokoban","label":"Code"},{"url":"https://drive.google.com/file/d/118vvhNPbHh6zuUAl9zlxDcuYtCMIWmoQ/view","label":"Rapport"}]},"pong":{"title":"Pong contre une IA","sub":"Pygame avec un adversaire IA","desc":"Jeu de Pong avec un adversaire contrôlé par une IA.","tags":["Python","Pygame","AI"],"img":"images/portfolio-pong-ai.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Pong","label":"Code"}]},"playlist":{"title":"Générateur de playlists","sub":"Application web PHP et MySQL","desc":"Générateur de playlists selon les paramètres et les goûts musicaux de l’utilisateur.","tags":["PHP","SQL","MySQL"],"img":"images/portfolio-playlist-generator.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Syst-me-de-Gestion-de-Playlists-Musicales","label":"Code"}]},"data-platform":{"title":"Application de gestion de données","sub":"Flask, stockage et visualisation","desc":"Application web pour importer, gérer, explorer et visualiser des données structurées.","tags":["Python","Flask","Data visualisation"],"img":"images/portfolio-data-platform.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Application-Web-de-Gestion-et-Visualisation-de-Donn-es/tree/master","label":"Code"}]},"sales":{"title":"Analyse des ventes","sub":"Exploration et prévision","desc":"Analyse interactive des ventes avec des visualisations pour suivre et comprendre la performance.","tags":["Python","pandas","Analysis"],"img":"images/portfolio-sales-analytics.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Analyse-Dynamique-des-Ventes-Exploration-et-Pr-vision","label":"Code"}]},"stats-r":{"title":"Statistiques avec R","sub":"Tests, modèles et interprétation","desc":"Analyse statistique en R : visualisations, tests d’hypothèses, modélisation et interprétation des résultats.","tags":["R","Statistics","Analysis"],"img":"images/portfolio-statistics-r.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Stats-with-R/blob/main/stats.pdf","label":"Rapport"}]},"pomodoro":{"title":"Application Pomodoro","sub":"Minuteur avec suivi des sessions","desc":"Minuteur Pomodoro web avec suivi des sessions et récompenses.","tags":["HTML","CSS","JavaScript"],"img":"images/portfolio-pomodoro.svg","embed":null,"links":[{"url":"https://github.com/rouabouhouch/Pomodoro","label":"Code"}]}},"i18n":{"watch":"Le voir tourner","details":"Détails","close":"Fermer","copied":"Copié","copy":"Copier l’e-mail","watchNote":"Démo en direct chargée depuis sa propre page. Ouvrez-la dans un nouvel onglet pour la version complète.","openNewTab":"Ouvrir dans un nouvel onglet","stackHintTouch":"touchez pour voir les outils","cv":{"en":{"subject":"CV request (English)","body":"Hello Roua,\n\nCould you send me your CV in English?\n\nThank you,\n"},"fr":{"subject":"Demande de CV (français)","body":"Bonjour Roua,\n\nPourriez-vous m’envoyer votre CV en français ?\n\nMerci,\n"}}},"email":"rouabouhouch777@gmail.com"}</script>
+</body>
 </html>
