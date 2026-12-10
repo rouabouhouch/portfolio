@@ -921,3 +921,6 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 45; pointer-event
 }
 /* The glow's size is scrubbed through a variable so its position stays free to follow the pointer */
 .blob { scale: var(--bs, 1); }
+.f-mail[hidden] { display: none; }
+.f-foot .f-status.is-err { flex-basis: 100%; order: 2; }
+.f-foot .f-mail { order: 3; }

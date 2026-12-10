@@ -683,6 +683,9 @@
       form.elements._subject.value = cv ? c.subject[topic() === 'cv-fr' ? 'fr' : 'en'] : c.subject;
       form.classList.toggle('is-cv', cv);
     };
+    const fallback = document.createElement('a');
+    fallback.className = 'btn btn-ghost f-mail'; fallback.hidden = true; fallback.textContent = F.mailApp;
+    $('.f-foot', form).append(fallback);
     $$('input[name="topic"]', form).forEach((r) => r.addEventListener('change', () => { syncTopic(); blip(560, 0.04); }));
     syncTopic();
     form.addEventListener('submit', async (e) => {
@@ -692,16 +695,25 @@
       const fd = new FormData(form);
       fd.set('topic', $('input[name="topic"]:checked + span', form).textContent);
       form.classList.add('is-sending'); send.disabled = true; status.textContent = F.sending; status.className = 'f-status';
+      fallback.hidden = true;
+      // Give up after 20 s: the form service sometimes stops answering, and a spinner forever is worse than a way out.
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl && setTimeout(() => ctrl.abort(), 20000);
       try {
-        const res = await fetch(data.formAjax, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        const res = await fetch(data.formAjax, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ctrl ? ctrl.signal : undefined });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
         $('.f-done-t', form).textContent = topic() === 'message' ? F.msg.sent : F.cv.sent;
         form.classList.add('is-done'); done.hidden = false; status.textContent = '';
         blip(880, 0.06);
       } catch (err) {
+        // Way out: the same message, ready in the visitor's own email app.
+        const f = form.elements;
+        const body = `${f.message.value.trim()}${f.message.value.trim() ? '\n\n' : ''}${f.name.value}\n${f.email.value}`;
+        fallback.href = `mailto:${data.email}?subject=${encodeURIComponent(f._subject.value)}&body=${encodeURIComponent(body)}`;
+        fallback.hidden = false;
         status.textContent = F.fail; status.className = 'f-status is-err';
-      } finally { form.classList.remove('is-sending'); send.disabled = false; }
+      } finally { clearTimeout(timer); form.classList.remove('is-sending'); send.disabled = false; }
     });
     $('.f-again', form).addEventListener('click', () => { form.reset(); syncTopic(); form.classList.remove('is-done'); done.hidden = true; $('input[name="name"]', form).focus(); });
   }

@@ -89,7 +89,7 @@ function page(lang) {
       form: {
         msg: { subject: t(ui.subjectMsg), label: t(ui.fMessage), ph: t(ui.phMessage), send: t(ui.sendMsg), sent: t(ui.sentMsg) },
         cv: { subject: { en: ui.cvSubjectEn, fr: ui.cvSubjectFr }, label: t(ui.fMessageOpt), ph: t(ui.phMessageCv), send: t(ui.sendCv), sent: t(ui.sentCv) },
-        sending: t(ui.sending), fail: t(ui.sendFail),
+        sending: t(ui.sending), fail: t(ui.sendFail), mailApp: t(ui.sendMailApp),
       },
     },
     email: person.email,
