@@ -57,10 +57,35 @@
   const cord = $('.cord');
   const setTheme = (th) => {
     root.dataset.theme = th; store.set('rb-theme', th);
-    $('meta[name="theme-color"]').content = th === 'dark' ? '#0b1220' : '#f3f6fb';
+    $('meta[name="theme-color"]').content = th === 'dark' ? '#0b1220' : '#ffeaf3';
     orbColor();
   };
-  const toggleTheme = () => { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); blip(360, 0.12, 'triangle'); };
+  if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'pink') root.dataset.theme = 'dark';
+  const burst = (x, y, color) => {
+    const b = document.createElement('div');
+    b.className = 'theme-burst'; b.setAttribute('aria-hidden', 'true');
+    b.style.cssText = `translate:${x}px ${y}px;--bc:${color}`;
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + Math.random() * 0.4, d = 60 + Math.random() * 70;
+      const s = document.createElement('i');
+      s.style.cssText = `--sx:${(Math.cos(a) * d).toFixed(1)}px;--sy:${(Math.sin(a) * d).toFixed(1)}px;--sd:${Math.round(Math.random() * 90)}ms`;
+      b.appendChild(s);
+    }
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1200);
+  };
+  const toggleTheme = () => {
+    const next = root.dataset.theme === 'pink' ? 'dark' : 'pink';
+    blip(next === 'pink' ? 520 : 300, 0.14, 'triangle');
+    const knob = cord && $('.cord-knob', cord);
+    if (!knob || !motionOn() || !document.startViewTransition) { setTheme(next); return; }
+    const r = knob.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    root.style.setProperty('--vt-x', `${x}px`); root.style.setProperty('--vt-y', `${y}px`);
+    root.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40}px`);
+    knob.classList.remove('is-flash'); void knob.offsetWidth; knob.classList.add('is-flash');
+    burst(x, y, next === 'pink' ? '#ff6fae' : '#52d4dd');
+    document.startViewTransition(() => setTheme(next));
+  };
   if (cord) {
     let drag = null, spring = 0;
     const set = (pull, swing) => { cord.style.setProperty('--pull', `${pull}px`); cord.style.setProperty('--swing', `${swing}deg`); };

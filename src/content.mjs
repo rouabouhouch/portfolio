@@ -139,7 +139,7 @@ export const ui = {
   motion: { en: 'Motion', fr: 'Animations' },
   sound: { en: 'Sound', fr: 'Son' },
   pull: { en: 'pull', fr: 'tirer' },
-  pullLabel: { en: 'Pull to switch light and dark theme', fr: 'Tirer pour changer de thème clair ou sombre' },
+  pullLabel: { en: 'Pull to switch between dark and pink theme', fr: 'Tirer pour passer du thème sombre au thème rose' },
   noteToolkit: { en: 'Hover to see my toolkit', fr: 'Survolez pour voir mes outils' },
   noteToolkitTouch: { en: 'Tap to see my toolkit', fr: 'Touchez pour voir mes outils' },
   noteKeep: { en: 'Keep scrolling', fr: 'Continuez à défiler' },

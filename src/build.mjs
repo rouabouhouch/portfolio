@@ -114,7 +114,7 @@ function page(lang) {
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script>
-(function(){var d=document.documentElement;d.classList.add('js');try{var th=localStorage.getItem('rb-theme');if(th)d.dataset.theme=th;var m=localStorage.getItem('rb-motion');var off=m?m==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(off)d.classList.add('no-motion');}catch(e){}})();
+(function(){var d=document.documentElement;d.classList.add('js');try{var th=localStorage.getItem('rb-theme');if(th)d.dataset.theme=th==='light'?'pink':th;var m=localStorage.getItem('rb-motion');var off=m?m==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(off)d.classList.add('no-motion');}catch(e){}})();
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script defer src="assets/site.js"></script>
