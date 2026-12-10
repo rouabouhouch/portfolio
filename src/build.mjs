@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import * as C from './content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { person, ui, toolkit, path: steps, layers, projects, categories, skills, roles, experience, education, areas, marquee, flows } = C;
+const { person, ui, toolkit, path: steps, layers, projects, categories, projectFields, moreOrder, skills, roles, experience, education, areas, marquee, flows } = C;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
@@ -49,7 +49,8 @@ function page(lang) {
   const other = lang === 'en' ? 'fr' : 'en';
   const otherHref = lang === 'en' ? 'fr.html' : './';
   const featured = projects.filter((p) => p.featured);
-  const more = projects.filter((p) => !p.featured);
+  const rank = (p) => { const r = moreOrder.indexOf(p.id); return r < 0 ? moreOrder.length : r; };
+  const more = projects.filter((p) => !p.featured).sort((a, b) => rank(a) - rank(b));
   const projById = Object.fromEntries(projects.map((p) => [p.id, p]));
   const expById = Object.fromEntries(experience.map((x) => [x.id, x]));
   const orgShort = (x) => t(x.org).split('·')[0].trim();
@@ -227,8 +228,13 @@ function page(lang) {
 
   <div class="wrap more">
     <div class="more-head"><h3 class="h-md rise">${tx(ui.moreTitle)}</h3>${note(tx(ui.moreHint), 'note-more')}<a class="text-link" href="${person.github}" ${ext}>${tx(ui.allRepos)}${arrow}</a></div>
-    <ol class="more-list">
-      ${more.map((p, i) => `<li class="reveal"><button type="button" class="more-row" data-open="${p.id}" data-preview="${p.img}">
+    <div class="proj-filters" role="group" aria-label="${tx(ui.fieldFilter)}">
+      <button type="button" class="pf" data-field="all" aria-pressed="true">${tx(ui.filterAll)}<sup>${more.length}</sup></button>
+      ${projectFields.map((f) => [f, more.filter((p) => p.cat.includes(f.id)).length]).filter(([, n]) => n).map(([f, n]) => `<button type="button" class="pf" data-field="${f.id}" aria-pressed="false">${tx(f.label)}<sup>${n}</sup></button>`).join('')}
+      <span class="pf-ink" aria-hidden="true"></span>
+    </div>
+    <ol class="more-list" data-base="${featured.length}">
+      ${more.map((p, i) => `<li class="reveal" data-cat="${p.cat.join(' ')}"><button type="button" class="more-row" data-open="${p.id}" data-preview="${p.img}">
         <span class="more-n mono">${pad(i + featured.length + 1)}</span>
         <span class="more-t" data-scramble>${tx(p.title)}</span>
         <span class="more-s">${tx(p.sub)}</span>

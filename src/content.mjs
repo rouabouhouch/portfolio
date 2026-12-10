@@ -94,6 +94,7 @@ export const ui = {
   skillCol: { en: 'Skill', fr: 'Compétence' },
   usedInCol: { en: 'Used in', fr: 'Utilisée dans' },
   filterAll: { en: 'All', fr: 'Tout' },
+  fieldFilter: { en: 'Filter projects by field', fr: 'Filtrer les projets par domaine' },
 
   rolesKicker: { en: '04 / Roles', fr: '04 / Rôles' },
   rolesTitle: { en: 'Where I’d fit <span>on your team.</span>', fr: 'Où je m’intègre <span>dans votre équipe.</span>' },
@@ -219,7 +220,7 @@ export const layers = [
   { name: { en: 'Traceable requirements', fr: 'Exigences traçables' }, text: { en: 'A structured report where each requirement points back to the document it came from.', fr: 'Un rapport structuré où chaque exigence renvoie au document d’origine.' } },
 ];
 
-// Projects. cat: ai | web | robotics | software | graphics
+// Projects. cat: ai | data | web | robotics | software | graphics
 // embed: a URL the "Watch it run" view can show in a frame (live demos and YouTube).
 export const projects = [
   {
@@ -421,7 +422,7 @@ export const projects = [
     links: [{ type: 'code', url: 'https://github.com/rouabouhouch/Syst-me-de-Gestion-de-Playlists-Musicales' }],
   },
   {
-    id: 'data-platform', img: 'images/portfolio-data-platform.svg', cat: ['web'],
+    id: 'data-platform', img: 'images/portfolio-data-platform.svg', cat: ['web', 'data'],
     title: { en: 'Data management web app', fr: 'Application de gestion de données' },
     sub: { en: 'Flask, storage and visualisation', fr: 'Flask, stockage et visualisation' },
     desc: {
@@ -432,7 +433,7 @@ export const projects = [
     links: [{ type: 'code', url: 'https://github.com/rouabouhouch/Application-Web-de-Gestion-et-Visualisation-de-Donn-es/tree/master' }],
   },
   {
-    id: 'sales', img: 'images/portfolio-sales-analytics.svg', cat: ['ai'],
+    id: 'sales', img: 'images/portfolio-sales-analytics.svg', cat: ['data', 'ai'],
     title: { en: 'Sales analysis', fr: 'Analyse des ventes' },
     sub: { en: 'Exploration and forecasting', fr: 'Exploration et prévision' },
     desc: {
@@ -443,7 +444,7 @@ export const projects = [
     links: [{ type: 'code', url: 'https://github.com/rouabouhouch/Analyse-Dynamique-des-Ventes-Exploration-et-Pr-vision' }],
   },
   {
-    id: 'stats-r', img: 'images/portfolio-statistics-r.svg', cat: ['ai'],
+    id: 'stats-r', img: 'images/portfolio-statistics-r.svg', cat: ['data'],
     title: { en: 'Statistics with R', fr: 'Statistiques avec R' },
     sub: { en: 'Tests, models and interpretation', fr: 'Tests, modèles et interprétation' },
     desc: {
@@ -464,6 +465,22 @@ export const projects = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     links: [{ type: 'code', url: 'https://github.com/rouabouhouch/Pomodoro' }],
   },
+];
+
+// Fields for the "More projects" filter (matched against each project's cat list).
+export const projectFields = [
+  { id: 'ai', label: { en: 'AI & ML', fr: 'IA & ML' } },
+  { id: 'data', label: { en: 'Data', fr: 'Données' } },
+  { id: 'web', label: { en: 'Web', fr: 'Web' } },
+  { id: 'robotics', label: { en: 'Robotics & agents', fr: 'Robotique & agents' } },
+  { id: 'software', label: { en: 'Software', fr: 'Logiciel' } },
+  { id: 'graphics', label: { en: 'Graphics', fr: 'Graphisme' } },
+];
+
+// Default order of "More projects": most professional first. Edit this list to reorder.
+export const moreOrder = [
+  'gnn', 'motion2dance', 'rl', 'robots', 'emotion', 'music-rec', 'sales', 'data-platform',
+  'aba', 'stats-r', 'rpg', 'banana-bay', 'sdf', 'playlist', 'sokoban', 'monopoly', 'pong', 'pomodoro',
 ];
 
 export const categories = [

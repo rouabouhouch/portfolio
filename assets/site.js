@@ -298,7 +298,7 @@
   const stage = $('.stage');
   if (stage) {
     const devices = $$('.device', stage), projs = $$('.st-proj', stage), notes = $$('.st-note', stage);
-    const n = devices.length, INTRO = 0.1;
+    const n = devices.length, INTRO = 0.14;
     const flows = devices.map((d) => {
       const track = $('.flow-track', d), lit = $('.flow-lit', d), ball = $('.ball', d), nodes = $$('.node', d);
       return { track, lit, ball, nodes, len: track.getTotalLength(), stepEl: $('.device-step b', d) };
@@ -338,9 +338,15 @@
       const f = active + (active < n - 1 ? ease(clamp((local - 0.82) / 0.18, 0, 1)) : 0);
       devices.forEach((d, i) => {
         const dd = i - f, ad = Math.abs(dd);
-        let x = dd < 0 ? dd * 120 : dd * 64, z = -ad * 420, ry = -12 - dd * 30, rx = 5, op = clamp(dd < 0 ? 1 + dd * 1.6 : 1 - ad * 0.55, 0, 1);
-        if (k < 1) { const e = ease(k); z -= (1 - e) * (900 + i * 300); rx += (1 - e) * 28; x += (1 - e) * (i - 1) * 30; op = Math.max(op, 0.6) * e; }
-        d.style.transform = `translate3d(${x.toFixed(2)}%, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+        let x = dd < 0 ? dd * 120 : dd * 64, y = 0, z = -ad * 420, ry = -12 - dd * 30, rx = 5, rz = 0, op = clamp(dd < 0 ? 1 + dd * 1.6 : 1 - ad * 0.55, 0, 1);
+        if (k < 1) {
+          /* start: the three devices fanned out like a hand of cards, all visible */
+          const e = ease(k), s = 1 - e, o = i - (n - 1) / 2;
+          const fan = { x: o * 34, y: Math.abs(o) * 6, z: -520, ry: -o * 10, rx: 14, rz: o * 7, op: 1 };
+          x = fan.x * s + x * e; y = fan.y * s + y * e; z = fan.z * s + z * e;
+          ry = fan.ry * s + ry * e; rx = fan.rx * s + rx * e; rz = fan.rz * s + rz * e; op = fan.op * s + op * e;
+        }
+        d.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         d.style.opacity = op.toFixed(3);
         d.style.zIndex = String(100 - Math.round(ad * 10));
         const bp = i < active ? 1 : i > active ? 0 : (k < 1 ? 0 : clamp((local - 0.06) / 0.7, 0, 1));
@@ -452,10 +458,36 @@
     onScrollFns.push(() => { if (!motionOn()) { board.style.setProperty('--bx', '0deg'); return; } const r = board.getBoundingClientRect(); const p = clamp((innerHeight - r.top) / (innerHeight * 0.8), 0, 1); board.style.setProperty('--bx', `${((1 - p) * 18).toFixed(2)}deg`); });
   }
 
+  /* ---------- More projects: filter by field, sliding pill, staggered re-entry ---------- */
+  const pfWrap = $('.proj-filters'), moreList = $('.more-list');
+  if (pfWrap && moreList) {
+    const pfs = $$('.pf', pfWrap), ink = $('.pf-ink', pfWrap), items = $$('li', moreList), base = +moreList.dataset.base || 0;
+    const moveInk = (b) => { ink.style.width = `${b.offsetWidth}px`; ink.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`; ink.style.height = `${b.offsetHeight}px`; };
+    const apply = (field, animate) => {
+      let n = 0;
+      items.forEach((li) => {
+        const show = field === 'all' || li.dataset.cat.split(' ').includes(field);
+        li.hidden = !show;
+        li.classList.remove('pf-in');
+        if (!show) return;
+        $('.more-n', li).textContent = String(base + ++n).padStart(2, '0');
+        if (animate && motionOn()) { li.style.setProperty('--pd', `${Math.min(n - 1, 10) * 45}ms`); void li.offsetWidth; li.classList.add('pf-in', 'is-in'); }
+      });
+    };
+    pfs.forEach((b) => b.addEventListener('click', () => {
+      pfs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      moveInk(b); apply(b.dataset.field, true); blip(660, 0.04);
+    }));
+    const pressed = () => pfs.find((b) => b.getAttribute('aria-pressed') === 'true') || pfs[0];
+    requestAnimationFrame(() => { moveInk(pressed()); pfWrap.classList.add('ink-ready'); });
+    addEventListener('resize', () => moveInk(pressed()));
+    if (document.fonts) document.fonts.ready.then(() => moveInk(pressed()));
+  }
+
   /* ---------- Skills table filter ---------- */
   const rows = $$('.skills tbody tr');
-  $$('.filter').forEach((btn) => btn.addEventListener('click', () => {
-    $$('.filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  $$('.table-details .filter').forEach((btn) => btn.addEventListener('click', () => {
+    $$('.table-details .filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     rows.forEach((r) => { r.hidden = btn.dataset.filter !== 'all' && r.dataset.cat !== btn.dataset.filter; });
   }));
 

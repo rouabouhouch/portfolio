@@ -288,6 +288,19 @@ h2 > span:not(.rw) { color: var(--faint); }
 .more { position: relative; margin-top: clamp(80px, 10vw, 140px); }
 .more-head { position: relative; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line-2); }
 .note-more { --nr: 3deg; margin-left: auto; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 12px 14px; }
+.proj-filters { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; isolation: isolate; }
+.pf { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--card) 70%, transparent); font-size: 14px; font-weight: 600; color: var(--mut); transition: color .3s var(--ease), border-color .3s, translate .2s var(--ease-out); }
+.pf:hover { color: var(--fg); border-color: var(--fg); }
+.pf:active { translate: 0 1px; }
+.pf sup { font: 600 10.5px/1 var(--mono); color: var(--faint); vertical-align: super; transition: color .3s; }
+.pf[aria-pressed="true"] { color: var(--bg); border-color: transparent; background: transparent; }
+.pf[aria-pressed="true"] sup { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.pf-ink { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; background: var(--fg); box-shadow: 0 10px 24px -12px var(--accent); pointer-events: none; opacity: 0; }
+.ink-ready .pf-ink { opacity: 1; transition: transform .55s var(--spring), width .55s var(--spring), height .3s; }
+.no-motion .pf-ink { transition: none !important; }
+.proj-filters:not(.ink-ready) .pf[aria-pressed="true"] { background: var(--fg); }
+.js:not(.no-motion) .more-list li.pf-in { animation: pf-in .6s var(--ease-out) both; animation-delay: var(--pd, 0ms); }
+@keyframes pf-in { from { opacity: 0; translate: -18px 0; filter: blur(4px); } to { opacity: 1; translate: 0 0; filter: none; } }
 .more-row { width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr) 32px; gap: 20px; align-items: center; text-align: left; padding: 22px 6px; background: none; border: 0; border-bottom: 1px solid var(--line); transition: background-color .25s, padding .4s var(--ease-out); }
 .more-row:hover, .more-row:focus-visible { background: var(--card); padding-left: 18px; }
 .more-n { font-size: 12px; color: var(--faint); }
