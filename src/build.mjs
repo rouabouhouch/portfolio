@@ -91,6 +91,11 @@ function page(lang) {
         cv: { subject: { en: ui.cvSubjectEn, fr: ui.cvSubjectFr }, label: t(ui.fMessageOpt), ph: t(ui.phMessageCv), send: t(ui.sendCv), sent: t(ui.sentCv) },
         sending: t(ui.sending), fail: t(ui.sendFail), mailApp: t(ui.sendMailApp),
       },
+      ask: {
+        hello: t(ui.askHello), modelText: t(ui.askModelText), load: t(ui.askLoad), later: t(ui.askLater), noGpu: t(ui.askNoGpu),
+        modeSearch: t(ui.askModeSearch), modeLoading: t(ui.askModeLoading), modeReady: t(ui.askModeReady), loadFail: t(ui.askLoadFail),
+        found: t(ui.askFound), nothing: t(ui.askNothing), sources: t(ui.askSources), open: t(ui.askOpen),
+      },
     },
     email: person.email,
     formAjax: `https://formsubmit.co/ajax/${person.form}`,
@@ -125,6 +130,7 @@ function page(lang) {
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/motion.js"></script>
+<script defer src="assets/assistant.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">${tx(ui.skip)}</a>
@@ -399,6 +405,18 @@ function page(lang) {
   </div>
 </dialog>
 
+<div class="ask">
+  <button type="button" class="ask-fab" aria-expanded="false" aria-controls="ask-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>${tx(ui.askFab)}</span></button>
+  <section class="ask-panel" id="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden>
+    <header class="ask-head">
+      <div><p class="ask-title" id="ask-title">${tx(ui.askTitle)}</p><p class="ask-mode mono"><i aria-hidden="true"></i><span>${tx(ui.askModeSearch)}</span></p></div>
+      <button type="button" class="ask-close" aria-label="${tx(ui.askClose)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="ask-log" data-lenis-prevent role="log" aria-live="polite"></div>
+    <div class="ask-sugg">${t(ui.askSuggest).map((q) => `<button type="button" class="ask-chip">${esc(q)}</button>`).join('')}</div>
+    <form class="ask-form"><label class="sr-only" for="ask-q">${tx(ui.askPlaceholder)}</label><input id="ask-q" name="q" autocomplete="off" maxlength="300" placeholder="${tx(ui.askPlaceholder)}"><button type="submit" aria-label="${tx(ui.askSend)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+  </section>
+</div>
 <script type="application/json" id="site-data">${JSON.stringify(clientData).replace(/</g, '\\u003c')}</script>
 </body>
 </html>
@@ -438,6 +456,35 @@ function aiPage() {
 `;
 }
 
+// Knowledge base for the on-page assistant: short, self-contained fact chunks per language,
+// each with a link back to where the fact lives on the page.
+function knowledgeBase() {
+  const out = {};
+  for (const lang of ['en', 'fr']) {
+    const t = (v) => (v && typeof v === 'object' && 'en' in v ? v[lang] : v ?? '');
+    const fr = lang === 'fr';
+    const projById = Object.fromEntries(projects.map((p) => [p.id, p]));
+    const expById = Object.fromEntries(experience.map((x) => [x.id, x]));
+    const refName = (ref) => { const [k, id] = ref.split(':'); return k === 'p' ? t(projById[id].title) : t(expById[id].org).split('·')[0].trim(); };
+    const chunks = [];
+    const add = (title, text, href, open, k) => chunks.push({ t: title, x: text, h: href, ...(open ? { o: open } : {}), ...(k ? { k } : {}) });
+    add(fr ? 'Profil' : 'Profile',
+      `${person.first} ${person.last}, ${t(person.role)}, ${t(person.location)}. ${t(ui.heroIntroStrong)} ${t(ui.heroBio)} ${t(ui.aboutStatement)}`, '#about');
+    add(fr ? 'Contact et CV' : 'Contact and CV', fr
+      ? `E-mail : ${person.email}. Téléphone : ${person.phone}. LinkedIn : ${person.linkedin}. GitHub : ${person.github}. Le CV n’est pas publié en ligne : on le demande avec le formulaire de contact (choisir CV en anglais ou en français) et Roua l’envoie par e-mail. Lieu : ${t(person.location)}.`
+      : `Email: ${person.email}. Phone: ${person.phone}. LinkedIn: ${person.linkedin}. GitHub: ${person.github}. The CV is not posted online: request it with the contact form (pick CV in English or in French) and Roua emails it. Location: ${t(person.location)}.`, '#contact');
+    add(fr ? 'Langues' : 'Languages', `${t(ui.languagesShort)}. TOEIC 975 / 990.`, '#experience');
+    add(fr ? 'Domaines' : 'Focus areas', areas.map((a) => `${t(a.title)}: ${t(a.text)}`).join(' ') + ' ' + toolkit.map((g) => `${t(g.group)}: ${g.items.join(', ')}.`).join(' '), '#about');
+    for (const x of experience) add(`${t(x.title)}, ${t(x.org)}`, `${t(x.when)}. ${t(x.text)}${x.tags.length ? ` (${x.tags.join(', ')})` : ''}`, `#exp-${x.id}`, null, 'exp');
+    for (const e of education) add(t(e.title), [t(e.sub), t(e.when)].filter(Boolean).join(', ') + '.', '#experience');
+    for (const p of projects) add(t(p.title), `${t(p.sub)}. ${t(p.desc)} ${fr ? 'Technologies' : 'Tech'}: ${p.tags.join(', ')}. ${fr ? 'Liens' : 'Links'}: ${p.links.map((l) => `${t(ui.linkLabels[l.type])} ${l.url}`).join(', ')}.`, '#work', p.id, 'proj');
+    for (const s of skills) add(t(s.name), `${fr ? 'Compétence utilisée dans' : 'Skill used in'}: ${s.used.map(refName).join(', ')}.`, '#skills', null, 'skill');
+    for (const r of roles) add(t(r.title), `${t(r.front)} ${r.proof.map(t).join(' ')}`, '#roles');
+    out[lang] = chunks;
+  }
+  return JSON.stringify(out);
+}
+
 function llmsTxt() {
   const e = (v) => (v && typeof v === 'object' && 'en' in v ? v.en : v);
   return `# ${person.first} ${person.last}
@@ -474,4 +521,5 @@ fs.writeFileSync(path.join(root, 'en.html'), page('en')); // old URL, same conte
 fs.writeFileSync(path.join(root, 'fr.html'), page('fr'));
 fs.writeFileSync(path.join(root, 'ai.html'), aiPage());
 fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt());
+fs.writeFileSync(path.join(root, 'assets', 'kb.json'), knowledgeBase());
 console.log(`Built index.html, en.html, fr.html, ai.html, llms.txt (${projects.length} projects)`);

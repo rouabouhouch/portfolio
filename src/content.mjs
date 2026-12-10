@@ -169,6 +169,42 @@ export const ui = {
   pegAll: { en: 'All skills', fr: 'Toutes' },
   talkNote: { en: 'Write in English or French, whichever you prefer.', fr: 'Écrivez en anglais ou en français, comme vous préférez.' },
   aiFacts: { en: 'Facts for AI assistants', fr: 'Faits pour assistants IA' },
+
+  // On-page assistant (assets/assistant.js)
+  askFab: { en: 'Ask about Roua', fr: 'Questions sur Roua' },
+  askTitle: { en: 'Ask about my work', fr: 'Questions sur mon travail' },
+  askClose: { en: 'Close', fr: 'Fermer' },
+  askPlaceholder: { en: 'Ask about projects, skills, experience…', fr: 'Projets, compétences, parcours…' },
+  askSend: { en: 'Send', fr: 'Envoyer' },
+  askHello: {
+    en: 'Hi, I answer questions about Roua’s projects, skills and experience, using only what is on this site.',
+    fr: 'Bonjour, je réponds aux questions sur les projets, les compétences et le parcours de Roua, uniquement à partir de ce site.',
+  },
+  askModelText: {
+    en: 'For written answers, load a small AI model that runs in your browser. What you type never leaves this page. One-time download of about 290 MB, then it is cached.',
+    fr: 'Pour des réponses rédigées, chargez un petit modèle d’IA qui tourne dans votre navigateur. Ce que vous écrivez ne quitte pas cette page. Téléchargement unique d’environ 290 Mo, ensuite en cache.',
+  },
+  askLoad: { en: 'Load the model', fr: 'Charger le modèle' },
+  askLater: { en: 'Not now', fr: 'Plus tard' },
+  askNoGpu: {
+    en: 'Your browser cannot run the AI model (it needs WebGPU), so I answer by searching the site.',
+    fr: 'Votre navigateur ne peut pas faire tourner le modèle (il faut WebGPU) : je réponds en cherchant dans le site.',
+  },
+  askModeSearch: { en: 'Search mode', fr: 'Mode recherche' },
+  askModeLoading: { en: 'Loading model', fr: 'Chargement du modèle' },
+  askModeReady: { en: 'Local model · Qwen2.5 0.5B', fr: 'Modèle local · Qwen2.5 0.5B' },
+  askLoadFail: { en: 'The model could not load, so I will keep answering by search.', fr: 'Le modèle n’a pas pu se charger : je continue en mode recherche.' },
+  askFound: { en: 'Here is what the site says:', fr: 'Voici ce que dit le site :' },
+  askNothing: {
+    en: 'I could not find that on this site. You can ask Roua directly with the contact form.',
+    fr: 'Je n’ai pas trouvé cela sur le site. Vous pouvez demander directement à Roua avec le formulaire de contact.',
+  },
+  askSources: { en: 'Sources', fr: 'Sources' },
+  askOpen: { en: 'Open', fr: 'Ouvrir' },
+  askSuggest: {
+    en: ['What did Roua build at VINCI Energies?', 'Which projects use RAG?', 'What did Roua study?', 'How can I get the CV?'],
+    fr: ['Qu’a construit Roua chez VINCI Energies ?', 'Quels projets utilisent le RAG ?', 'Qu’a étudié Roua ?', 'Comment obtenir le CV ?'],
+  },
   backTop: { en: 'Back to the top', fr: 'Retour en haut' },
   rights: { en: 'All rights reserved.', fr: 'Tous droits réservés.' },
   metaTitle: { en: 'Roua Bouhouch | AI Engineer', fr: 'Roua Bouhouch | Ingénieure IA' },
