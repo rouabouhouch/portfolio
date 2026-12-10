@@ -135,6 +135,21 @@ export const ui = {
   dElsewhere: { en: 'Elsewhere', fr: 'Ailleurs' },
   languagesShort: { en: 'English, French, Arabic, Dutch (A1)', fr: 'Anglais, français, arabe, néerlandais (A1)' },
 
+  motion: { en: 'Motion', fr: 'Animations' },
+  sound: { en: 'Sound', fr: 'Son' },
+  pull: { en: 'pull', fr: 'tirer' },
+  pullLabel: { en: 'Pull to switch light and dark theme', fr: 'Tirer pour changer de thème clair ou sombre' },
+  noteToolkit: { en: 'Hover to see my toolkit', fr: 'Survolez pour voir mes outils' },
+  noteToolkitTouch: { en: 'Tap to see my toolkit', fr: 'Touchez pour voir mes outils' },
+  noteKeep: { en: 'Keep scrolling', fr: 'Continuez à défiler' },
+  notePoint: { en: 'Point at a project', fr: 'Pointez un projet' },
+  noteTurn: { en: 'Turn one over', fr: 'Retournez-en une' },
+  howItWorks: { en: 'How it works', fr: 'Comment ça marche' },
+  step: { en: 'Step', fr: 'Étape' },
+  showTable: { en: 'Show as a table', fr: 'Afficher en tableau' },
+  pegHint: { en: 'Pick a project to light up the skills behind it.', fr: 'Choisissez un projet pour allumer les compétences utilisées.' },
+  pegAll: { en: 'All skills', fr: 'Toutes' },
+  talkNote: { en: 'Write in English or French, whichever you prefer.', fr: 'Écrivez en anglais ou en français, comme vous préférez.' },
   aiFacts: { en: 'Facts for AI assistants', fr: 'Faits pour assistants IA' },
   backTop: { en: 'Back to the top', fr: 'Retour en haut' },
   rights: { en: 'All rights reserved.', fr: 'Tous droits réservés.' },
@@ -150,6 +165,44 @@ export const toolkit = [
   { group: { en: 'Machine learning', fr: 'Machine learning' }, items: ['PyTorch', 'GNN', 'DQN / PPO', 'scikit-learn', 'ONNX Runtime', 'Computer vision'] },
   { group: { en: 'Software & MLOps', fr: 'Logiciel & MLOps' }, items: ['Python', 'C++', 'TypeScript', 'Next.js', 'FastAPI', 'Azure', 'Docker', 'CI/CD'] },
 ];
+
+// Areas with animated line icons (icon ids are drawn in build.mjs).
+export const areas = [
+  { icon: 'genai', title: { en: 'Generative AI', fr: 'IA générative' }, text: { en: 'LLM apps, RAG and agents with sources you can check.', fr: 'Applications LLM, RAG et agents aux sources vérifiables.' } },
+  { icon: 'ml', title: { en: 'Machine learning', fr: 'Machine learning' }, text: { en: 'Graph networks, reinforcement learning, vision and NLP.', fr: 'Réseaux sur graphes, renforcement, vision et NLP.' } },
+  { icon: 'eng', title: { en: 'Software', fr: 'Logiciel' }, text: { en: 'Full-stack products, from C++ to TypeScript.', fr: 'Produits full-stack, du C++ au TypeScript.' } },
+  { icon: 'ops', title: { en: 'MLOps', fr: 'MLOps' }, text: { en: 'Docker, CI/CD and cloud deployment on Azure.', fr: 'Docker, CI/CD et déploiement cloud sur Azure.' } },
+];
+
+export const marquee = ['Python', 'PyTorch', 'LLMs', 'RAG', 'Azure AI Search', 'Ollama', 'FastAPI', 'Next.js', 'TypeScript', 'Docker', 'CI/CD', 'ONNX Runtime', 'scikit-learn', 'C++', 'WebGL', 'Streamlit', 'pandas', 'R'];
+
+// Pipeline steps for the scroll stage of the featured projects (from the project descriptions).
+export const flows = {
+  leafnote: {
+    steps: [
+      { name: { en: 'Photo', fr: 'Photo' }, note: { en: 'You pick a photo of a plant. It never leaves your device.', fr: 'Vous choisissez une photo de plante. Elle ne quitte jamais votre appareil.' } },
+      { name: { en: 'ONNX model', fr: 'Modèle ONNX' }, note: { en: 'A vision model runs in the browser with ONNX Runtime. No server, no API key.', fr: 'Un modèle de vision tourne dans le navigateur avec ONNX Runtime. Sans serveur ni clé d’API.' } },
+      { name: { en: '3 suggestions', fr: '3 suggestions' }, note: { en: 'The model returns its three best matches.', fr: 'Le modèle renvoie ses trois meilleures correspondances.' } },
+      { name: { en: 'Sourced profile', fr: 'Fiche sourcée' }, note: { en: 'Each match comes with a description and its source.', fr: 'Chaque résultat a une description et sa source.' } },
+    ],
+  },
+  tablewise: {
+    steps: [
+      { name: { en: 'CSV file', fr: 'Fichier CSV' }, note: { en: 'Drop a CSV. Everything stays in the browser.', fr: 'Déposez un CSV. Tout reste dans le navigateur.' } },
+      { name: { en: 'Quality checks', fr: 'Contrôles qualité' }, note: { en: 'Descriptive statistics, charts and data-quality checks.', fr: 'Statistiques descriptives, graphiques et contrôles de qualité.' } },
+      { name: { en: 'Model comparison', fr: 'Comparaison' }, note: { en: 'Train models and compare them on a separate test set.', fr: 'Entraîner des modèles et les comparer sur un jeu de test séparé.' } },
+      { name: { en: 'Report', fr: 'Rapport' }, note: { en: 'Export the results as a report.', fr: 'Exporter les résultats sous forme de rapport.' } },
+    ],
+  },
+  researchmate: {
+    steps: [
+      { name: { en: 'PDF / TXT', fr: 'PDF / TXT' }, note: { en: 'Your documents are ingested and split into passages.', fr: 'Vos documents sont ingérés et découpés en passages.' } },
+      { name: { en: 'Embeddings', fr: 'Embeddings' }, note: { en: 'Each passage becomes a vector in a searchable index.', fr: 'Chaque passage devient un vecteur dans un index.' } },
+      { name: { en: 'Retrieval', fr: 'Recherche' }, note: { en: 'A question pulls back the passages that answer it.', fr: 'Une question ramène les passages qui y répondent.' } },
+      { name: { en: 'Local LLM', fr: 'LLM local' }, note: { en: 'A local model through Ollama writes the answer from those passages.', fr: 'Un modèle local via Ollama rédige la réponse à partir de ces passages.' } },
+    ],
+  },
+};
 
 // Three-step path for "What I do".
 export const path = [
