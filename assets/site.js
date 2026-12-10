@@ -557,6 +557,58 @@
     });
   }
 
+  /* ---------- Extra entrances: timeline, contact details, footer ---------- */
+  const extraEls = $$('.path, .details, .foot-in');
+  if (!('IntersectionObserver' in window)) extraEls.forEach((el) => el.classList.add('is-in'));
+  else {
+    const xo = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); xo.unobserve(en.target); } }), { threshold: 0.2 });
+    extraEls.forEach((el) => xo.observe(el));
+  }
+
+  /* ---------- Section labels decode when they come into view ---------- */
+  const decode = (el) => {
+    const final = el.textContent, len = final.length, t0 = performance.now(), dur = 700 + len * 18;
+    el.classList.add('is-decoding');
+    const step = (now) => {
+      const k = clamp((now - t0) / dur, 0, 1), fixed = Math.floor(ease(k) * len);
+      let out = final.slice(0, fixed);
+      for (let i = fixed; i < len; i++) out += final[i] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      el.textContent = out;
+      if (k < 1) requestAnimationFrame(step); else { el.textContent = final; el.classList.remove('is-decoding'); }
+    };
+    requestAnimationFrame(step);
+  };
+  const kickers = $$('.sec .kicker');
+  if (kickers.length && 'IntersectionObserver' in window) {
+    const ko = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      ko.unobserve(en.target);
+      if (motionOn()) decode(en.target);
+    }), { threshold: 1 });
+    kickers.forEach((k) => ko.observe(k));
+  }
+
+  /* ---------- Nav: sliding pill under the active link ---------- */
+  const navUl = $('ul', nav);
+  if (navUl) {
+    const navInk = document.createElement('span');
+    navInk.className = 'nav-ink'; navInk.setAttribute('aria-hidden', 'true');
+    navUl.prepend(navInk);
+    let lastA = null;
+    const moveNav = (force) => {
+      const a = $('a.is-active', navUl);
+      const inline = getComputedStyle(navUl).flexDirection === 'row';
+      nav.classList.toggle('ink-on', !!a && inline);
+      if (!a || !inline || (a === lastA && !force)) return;
+      lastA = a;
+      navInk.style.width = `${a.offsetWidth}px`; navInk.style.height = `${a.offsetHeight}px`;
+      navInk.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+    };
+    onScrollFns.push(() => moveNav(false));
+    addEventListener('resize', () => moveNav(true));
+    if (document.fonts) document.fonts.ready.then(() => moveNav(true));
+  }
+
   /* ---------- One scroll loop for everything ---------- */
   let queued = false;
   function tick() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; onScrollFns.forEach((f) => f()); }); }
