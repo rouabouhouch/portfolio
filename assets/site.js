@@ -259,6 +259,21 @@
     el.addEventListener('pointerleave', () => { el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
   });
 
+  /* ---------- Buttons: wrap the label so it can roll on hover ---------- */
+  $$('.btn').forEach((b) => {
+    [...b.childNodes].forEach((n) => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const lbl = document.createElement('span'), i = document.createElement('i');
+      lbl.className = 'lbl'; i.textContent = n.textContent.trim(); lbl.append(i); n.replaceWith(lbl);
+    });
+  });
+
+  /* ---------- About areas: spotlight follows the pointer ---------- */
+  if (fine) $$('.area').forEach((a) => a.addEventListener('pointermove', (e) => {
+    const r = a.getBoundingClientRect();
+    a.style.setProperty('--mx', `${e.clientX - r.left}px`); a.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
   /* ---------- Magnetic buttons ---------- */
   if (fine) $$('.magnetic').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
@@ -324,6 +339,16 @@
   if (stage) {
     const devices = $$('.device', stage), projs = $$('.st-proj', stage), notes = $$('.st-note', stage);
     const n = devices.length, INTRO = 0.14;
+    // Backdrop: a glow in the active project's colour and a big outlined index behind the devices.
+    const sticky = $('.stage-sticky', stage);
+    const big = document.createElement('span');
+    big.className = 'stage-big'; big.setAttribute('aria-hidden', 'true'); big.textContent = '01';
+    sticky.prepend(big);
+    const setBackdrop = (i) => {
+      sticky.style.setProperty('--sh', getComputedStyle(devices[i]).getPropertyValue('--hue').trim() || '168');
+      big.textContent = String(i + 1).padStart(2, '0');
+      big.classList.remove('swap'); void big.offsetWidth; big.classList.add('swap');
+    };
     const flows = devices.map((d) => {
       const track = $('.flow-track', d), lit = $('.flow-lit', d), ball = $('.ball', d), nodes = $$('.node', d);
       return { track, lit, ball, nodes, len: track.getTotalLength(), stepEl: $('.device-step b', d) };
@@ -377,7 +402,7 @@
         const bp = i < active ? 1 : i > active ? 0 : (k < 1 ? 0 : clamp((local - 0.06) / 0.7, 0, 1));
         const cur = setFlow(i, bp);
         if (i === active) {
-          if (active !== lastActive) { projs.forEach((pp, j) => pp.classList.toggle('is-active', j === active)); lastActive = active; lastStep = -1; }
+          if (active !== lastActive) { projs.forEach((pp, j) => pp.classList.toggle('is-active', j === active)); lastActive = active; lastStep = -1; setBackdrop(active); }
           if (cur !== lastStep) {
             lastStep = cur;
             $$('.st-steps li', projs[active]).forEach((li, j) => { li.classList.toggle('on', j <= cur); li.classList.toggle('cur', j === cur); });
@@ -563,29 +588,6 @@
   else {
     const xo = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); xo.unobserve(en.target); } }), { threshold: 0.2 });
     extraEls.forEach((el) => xo.observe(el));
-  }
-
-  /* ---------- Section labels decode when they come into view ---------- */
-  const decode = (el) => {
-    const final = el.textContent, len = final.length, t0 = performance.now(), dur = 700 + len * 18;
-    el.classList.add('is-decoding');
-    const step = (now) => {
-      const k = clamp((now - t0) / dur, 0, 1), fixed = Math.floor(ease(k) * len);
-      let out = final.slice(0, fixed);
-      for (let i = fixed; i < len; i++) out += final[i] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      el.textContent = out;
-      if (k < 1) requestAnimationFrame(step); else { el.textContent = final; el.classList.remove('is-decoding'); }
-    };
-    requestAnimationFrame(step);
-  };
-  const kickers = $$('.sec .kicker');
-  if (kickers.length && 'IntersectionObserver' in window) {
-    const ko = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      ko.unobserve(en.target);
-      if (motionOn()) decode(en.target);
-    }), { threshold: 1 });
-    kickers.forEach((k) => ko.observe(k));
   }
 
   /* ---------- Nav: sliding pill under the active link ---------- */
