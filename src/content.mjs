@@ -45,7 +45,7 @@ export const ui = {
   stackHintTouch: { en: 'tap to see the toolkit', fr: 'touchez pour voir les outils' },
   ctaWork: { en: 'See my work', fr: 'Voir mes projets' },
   ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
-  portraitAlt: { en: 'Illustration of a developer at a desk with code windows', fr: 'Illustration d’une développeuse à son bureau avec des fenêtres de code' },
+  portraitAlt: { en: 'Portrait of Roua Bouhouch', fr: 'Portrait de Roua Bouhouch' },
 
   aboutKicker: { en: '01 / What I do', fr: '01 / Ce que je fais' },
   aboutTitle: { en: 'From requirements to <span>working AI.</span>', fr: 'Du besoin à <span>une IA qui tourne.</span>' },

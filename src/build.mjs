@@ -159,7 +159,7 @@ function page(lang) {
     </div>
     <div class="hero-visual">
       <canvas class="orb" aria-hidden="true"></canvas>
-      <figure class="portrait tilt"><img src="images/hero.png" alt="${tx(ui.portraitAlt)}" width="1280" height="769" fetchpriority="high"><i class="shine" aria-hidden="true"></i></figure>
+      <figure class="portrait tilt"><img src="images/roua.jpg" alt="${tx(ui.portraitAlt)}" width="800" height="800" fetchpriority="high"><i class="shine" aria-hidden="true"></i></figure>
       <div class="chip3d" aria-hidden="true"><div class="chip-body"><span>RB</span></div></div>
       <div class="stack" tabindex="0">
         ${note(tx(ui.noteToolkit), 'note-toolkit')}
