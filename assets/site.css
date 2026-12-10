@@ -802,3 +802,30 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 45; pointer-event
   .talk-text { font-size: 16.5px; }
   .talk .cta { grid-template-columns: 1fr 1fr; }
 }
+
+/* ============================================================
+   Phones and tablets with motion on (.mob-fun is set by motion.js)
+   ============================================================ */
+.mob-fun .area { --mx: 14%; --my: 30%; }
+.mob-fun .area.is-hot { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.mob-fun .area.is-hot::before { opacity: 1; }
+.mob-fun .area.is-hot .icon { transform: scale(1.14) rotate(-6deg); }
+.mob-fun .area.is-hot h3 { color: var(--accent); }
+.mob-fun .peg { rotate: calc(var(--r, 0deg) + var(--sway, 0deg) * var(--k, 1)); transition: opacity .3s, filter .3s, translate .3s var(--ease-out), box-shadow .3s; }
+.mob-fun .peg:hover:not(.tap) { animation: none; }
+.mob-fun .peg.tap { animation: swing 1.1s var(--ease) both; }
+.mob-fun .stage.is-static .device-in { box-shadow: 0 44px 70px -34px hsl(var(--hue) 70% 45% / .55), 0 0 0 1px rgb(0 0 0 / .1); }
+.mob-fun .talk-h { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mob-fun .qr { touch-action: manipulation; }
+.mob-fun :is(.btn, .chip-link, .pf, .peg-btn, .more-row, .coin-item, .sw):active { scale: .96; transition: scale .12s; }
+@media (max-width: 640px) {
+  .mob-fun .path::before { transform-origin: 50% 0; transform: scaleY(var(--rail, 0)); }
+  .mob-fun .path > li:not(.path-arr)::before { transform: scale(.55); transition: transform .55s var(--spring), background .3s, box-shadow .3s; }
+  .mob-fun .path > li.lit::before { transform: scale(1); background: var(--accent); box-shadow: 0 0 0 5px var(--glow); }
+}
+@media (max-width: 640px) {
+  /* Contact: the glow sits behind the big word, not behind the copy, and drifts slowly */
+  .blob { top: auto; bottom: 0; width: 340px; height: 340px; margin: 0 0 -60px -170px; translate: 50vw 0; opacity: .7; }
+  .mob-fun .blob { animation: blob-drift 9s ease-in-out infinite alternate; }
+}
+@keyframes blob-drift { 0% { translate: 30vw 0; } 50% { translate: 62vw -40px; } 100% { translate: 44vw 10px; } }

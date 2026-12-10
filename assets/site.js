@@ -370,7 +370,7 @@
       isStatic = st;
       stage.classList.toggle('is-static', st);
       if (st) {
-        devices.forEach((d, i) => { d.style.transform = ''; d.style.opacity = ''; setFlow(i, 1); });
+        devices.forEach((d, i) => { d.style.transform = ''; d.style.opacity = ''; setFlow(i, motionOn() ? 0 : 1); });
         projs.forEach((p) => { p.classList.add('is-active'); $$('.st-steps li', p).forEach((li) => { li.classList.add('on'); li.classList.remove('cur'); }); });
       } else { projs.forEach((p) => p.classList.remove('is-active')); }
     };
@@ -378,7 +378,14 @@
     let lastActive = -1, lastStep = -1;
     onScrollFns.push(() => {
       layout();
-      if (isStatic) return;
+      if (isStatic) {
+        // Phones: each diagram runs its own flow as it crosses the screen.
+        if (motionOn()) devices.forEach((d, i) => {
+          const r = d.getBoundingClientRect();
+          setFlow(i, clamp((innerHeight * 0.8 - r.top) / (r.height * 0.9 + innerHeight * 0.15), 0, 1));
+        });
+        return;
+      }
       const r = stage.getBoundingClientRect();
       const total = stage.offsetHeight - innerHeight;
       const p = clamp(-r.top / total, 0, 1);
