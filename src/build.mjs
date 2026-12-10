@@ -478,7 +478,17 @@ function knowledgeBase() {
     for (const x of experience) add(`${t(x.title)}, ${t(x.org)}`, `${t(x.when)}. ${t(x.text)}${x.tags.length ? ` (${x.tags.join(', ')})` : ''}`, `#exp-${x.id}`, null, 'exp');
     for (const e of education) add(t(e.title), [t(e.sub), t(e.when)].filter(Boolean).join(', ') + '.', '#experience');
     for (const p of projects) add(t(p.title), `${t(p.sub)}. ${t(p.desc)} ${fr ? 'Technologies' : 'Tech'}: ${p.tags.join(', ')}. ${fr ? 'Liens' : 'Links'}: ${p.links.map((l) => `${t(ui.linkLabels[l.type])} ${l.url}`).join(', ')}.`, '#work', p.id, 'proj');
-    for (const s of skills) add(t(s.name), `${fr ? 'Compétence utilisée dans' : 'Skill used in'}: ${s.used.map(refName).join(', ')}.`, '#skills', null, 'skill');
+    // Overviews answer broad questions ("her skills", "experience", "projects"); g names the topic.
+    const ov = (g, title, text, href) => chunks.push({ t: title, x: text, h: href, k: 'ov', g });
+    ov('skills', fr ? 'Compétences' : 'Skills',
+      `${toolkit.map((g) => `${t(g.group)}: ${g.items.join(', ')}`).join('. ')}. ${fr ? 'Toutes les compétences du site' : 'All skills on the site'}: ${skills.map((s) => t(s.name)).join(', ')}.`, '#skills');
+    ov('exp', fr ? 'Expérience professionnelle' : 'Work experience',
+      experience.map((x) => `${t(x.title)}, ${t(x.org)} (${t(x.when)})`).join('; ') + '.', '#experience');
+    ov('proj', fr ? 'Projets' : 'Projects',
+      `${projects.length} ${fr ? 'projets' : 'projects'}: ${projects.map((p) => t(p.title)).join(', ')}.`, '#work');
+    ov('edu', fr ? 'Formation' : 'Education',
+      education.map((e) => [t(e.title), t(e.sub), t(e.when)].filter(Boolean).join(', ')).join('; ') + '.', '#experience');
+    for (const s of skills) add(t(s.name), `${fr ? 'Utilisée dans' : 'Used in'}${fr ? ' :' : ':'} ${s.used.map(refName).join(', ')}.`, '#skills', null, 'skill');
     for (const r of roles) add(t(r.title), `${t(r.front)} ${r.proof.map(t).join(' ')}`, '#roles');
     out[lang] = chunks;
   }

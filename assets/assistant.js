@@ -48,9 +48,25 @@
     }
   }));
   const kbFetch = loadKb; // started on first open
-  const KIND_W = { exp: 1.35, proj: 1.2, skill: 0.65 };
+  const KIND_W = { ov: 1.3, exp: 1.35, proj: 1.2, skill: 0.65 };
+  // Broad questions ("tell me her skills", "projets ?") go straight to the overview entries.
+  const TOPIC = {
+    skill: 'skills', competence: 'skills', stack: 'skills', tool: 'skills', toolkit: 'skills', tech: 'skills', technologie: 'skills', know: 'skills', expertise: 'skills', outil: 'skills',
+    experience: 'exp', job: 'exp', work: 'exp', career: 'exp', background: 'exp', employment: 'exp', parcours: 'exp', poste: 'exp', emploi: 'exp', travail: 'exp', carriere: 'exp',
+    project: 'proj', projet: 'proj', portfolio: 'proj', built: 'proj', realisation: 'proj',
+    education: 'edu', study: 'edu', studied: 'edu', studie: 'edu', degree: 'edu', diploma: 'edu', school: 'edu', university: 'edu', formation: 'edu', etude: 'edu', etudie: 'edu', diplome: 'edu', universite: 'edu',
+  };
+  const FILLER = new Set('tell list all give show about her hers overview summary main key some kind type sort describe explain more other please pls much many liste tout toute tous toutes montre parle dis donne quoi ses son sont etait resume principal principale principaux autre'.split(' '));
+  function overview(q, kb) {
+    const ts = tokens(q).filter((w) => w.length > 2);
+    if (!ts.length || ts.some((w) => !TOPIC[w] && !FILLER.has(w))) return null;
+    const gs = [...new Set(ts.map((w) => TOPIC[w]).filter(Boolean))];
+    const docs = gs.map((g) => kb.docs.find((d) => d.g === g)).filter(Boolean);
+    return docs.length ? docs : null;
+  }
   function search(q, lang, k = 4) {
     const kb = kbs[lang]; if (!kb) return [];
+    const ov = overview(q, kb); if (ov) return ov;
     const qt = [...new Set(expand(tokens(q)))];
     const scored = kb.docs.map((d) => {
       let s = 0;
@@ -140,7 +156,7 @@
     docs.slice(0, 3).forEach((d) => {
       const c = document.createElement('div'); c.className = 'ask-fact';
       const b = document.createElement('b'); b.textContent = d.t;
-      const x = document.createElement('span'); x.textContent = d.x.length > 260 ? `${d.x.slice(0, 257).replace(/\s+\S*$/, '')}…` : d.x;
+      const x = document.createElement('span'); x.textContent = d.x.length > 260 && d.k !== 'ov' ? `${d.x.slice(0, 257).replace(/\s+\S*$/, '')}…` : d.x;
       c.append(b, x); m.append(c);
     });
     sources(m, docs);
