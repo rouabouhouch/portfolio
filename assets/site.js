@@ -620,10 +620,31 @@
     if (document.fonts) document.fonts.ready.then(() => moveInk(pressed()));
   }
 
-  /* ---------- Skills table filter ---------- */
+  /* ---------- Skills: board or list view ---------- */
+  const viewBtns = $$('.view-btn'), views = $$('.skills-view');
+  const viewSw = $('.view-sw');
+  if (viewSw && viewBtns.length) {
+    const ink = document.createElement('span'); ink.className = 'view-ink'; ink.setAttribute('aria-hidden', 'true'); viewSw.prepend(ink);
+    const moveInk = () => { const b = viewBtns.find((x) => x.getAttribute('aria-pressed') === 'true'); if (!b) return; ink.style.width = `${b.offsetWidth}px`; ink.style.translate = `${b.offsetLeft}px 0`; };
+    const setView = (v) => {
+      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+      moveInk();
+      const swap = () => views.forEach((el) => { el.hidden = el.dataset.view !== v; if (!el.hidden) { el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in'); } });
+      swap();
+      store.set('rb-skills-view', v);
+      if (window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
+    };
+    viewBtns.forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') { setView(b.dataset.view); blip(620, 0.04); } }));
+    const saved = store.get('rb-skills-view');
+    if (saved === 'list') { viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === 'list'))); views.forEach((el) => { el.hidden = el.dataset.view !== 'list'; }); }
+    requestAnimationFrame(moveInk); addEventListener('resize', moveInk);
+    if (document.fonts) document.fonts.ready.then(moveInk);
+  }
+
+  /* ---------- Skills list: category filter ---------- */
   const rows = $$('.skills tbody tr');
-  $$('.table-details .filter').forEach((btn) => btn.addEventListener('click', () => {
-    $$('.table-details .filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  $$('#skills-list .filter').forEach((btn) => btn.addEventListener('click', () => {
+    $$('#skills-list .filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     rows.forEach((r) => { r.hidden = btn.dataset.filter !== 'all' && r.dataset.cat !== btn.dataset.filter; });
   }));
 
@@ -633,37 +654,65 @@
   /* ---------- Coins: stagger their spin-in ---------- */
   $$('.coin-item').forEach((c, i) => c.style.setProperty('--d', `${i * 140}ms`));
 
-  /* ---------- Let's talk: blob follows the pointer ---------- */
+  /* ---------- Let's talk: the glow trails the pointer with a little lag, drifts when left alone ---------- */
   const talk = $('.talk'), blob = $('.blob');
   if (talk && blob) {
-    let idle = 0, hovering = false;
-    const drift = (now) => {
-      if (!hovering && motionOn()) {
-        const w = talk.clientWidth, h = talk.clientHeight;
-        blob.style.setProperty('--bx', `${(w * (0.5 + Math.sin(now / 2600) * 0.28)).toFixed(0)}px`);
-        blob.style.setProperty('--by', `${(h * (0.62 + Math.cos(now / 3100) * 0.14)).toFixed(0)}px`);
-      }
-      idle = requestAnimationFrame(drift);
+    let idle = 0, tx = null, ty = null, bx = 0, by = 0, hoverUntil = 0;
+    const frame = (now) => {
+      const w = talk.clientWidth, h = talk.clientHeight;
+      if (now > hoverUntil || tx === null) { tx = w * (0.5 + Math.sin(now / 2600) * 0.3); ty = h * (0.55 + Math.cos(now / 3100) * 0.2); }
+      if (!motionOn()) { bx = tx; by = ty; } else { bx += (tx - bx) * 0.08; by += (ty - by) * 0.08; }
+      blob.style.setProperty('--bx', `${bx.toFixed(1)}px`); blob.style.setProperty('--by', `${by.toFixed(1)}px`);
+      idle = requestAnimationFrame(frame);
     };
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (!idle) idle = requestAnimationFrame(drift); } else { cancelAnimationFrame(idle); idle = 0; } }).observe(talk);
-    if (fine) {
-      talk.addEventListener('pointermove', (e) => { hovering = true; const r = talk.getBoundingClientRect(); blob.style.setProperty('--bx', `${(e.clientX - r.left).toFixed(0)}px`); blob.style.setProperty('--by', `${(e.clientY - r.top).toFixed(0)}px`); });
-      talk.addEventListener('pointerleave', () => { hovering = false; });
-    }
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (!idle) idle = requestAnimationFrame(frame); } else { cancelAnimationFrame(idle); idle = 0; } }).observe(talk);
+    const follow = (e) => { const r = talk.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; hoverUntil = performance.now() + (e.pointerType === 'mouse' ? 1800 : 2600); };
+    talk.addEventListener('pointermove', follow);
+    talk.addEventListener('pointerdown', follow);
   }
 
-  /* ---------- CV language toggle and copy email ---------- */
-  const cvMail = $('.cv-mail');
-  $$('input[name="cvlang"]').forEach((r) => r.addEventListener('change', () => {
-    const c = data.i18n.cv[r.value];
-    cvMail.href = `mailto:${data.email}?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent(c.body)}`;
-  }));
+  /* ---------- Contact form: sends through FormSubmit without leaving the page ---------- */
+  const form = $('.talk-form');
+  if (form) {
+    const F = data.i18n.form, send = $('.f-send', form), status = $('.f-status', form), msg = $('textarea', form), msgL = $('.f-msg-l', form), done = $('.f-done', form);
+    const topic = () => ($('input[name="topic"]:checked', form) || {}).value || 'message';
+    const syncTopic = () => {
+      const cv = topic() !== 'message', c = cv ? F.cv : F.msg;
+      msg.required = !cv; msg.placeholder = c.ph; msgL.textContent = c.label;
+      send.firstChild.textContent = `${c.send} `;
+      form.elements._subject.value = cv ? c.subject[topic() === 'cv-fr' ? 'fr' : 'en'] : c.subject;
+      form.classList.toggle('is-cv', cv);
+    };
+    $$('input[name="topic"]', form).forEach((r) => r.addEventListener('change', () => { syncTopic(); blip(560, 0.04); }));
+    syncTopic();
+    form.addEventListener('submit', async (e) => {
+      if (!window.fetch || !window.FormData) return; // plain POST, FormSubmit redirects to success.html
+      e.preventDefault();
+      if (form.elements._honey.value) return;
+      const fd = new FormData(form);
+      fd.set('topic', $('input[name="topic"]:checked + span', form).textContent);
+      form.classList.add('is-sending'); send.disabled = true; status.textContent = F.sending; status.className = 'f-status';
+      try {
+        const res = await fetch(data.formAjax, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+        $('.f-done-t', form).textContent = topic() === 'message' ? F.msg.sent : F.cv.sent;
+        form.classList.add('is-done'); done.hidden = false; status.textContent = '';
+        blip(880, 0.06);
+      } catch (err) {
+        status.textContent = F.fail; status.className = 'f-status is-err';
+      } finally { form.classList.remove('is-sending'); send.disabled = false; }
+    });
+    $('.f-again', form).addEventListener('click', () => { form.reset(); syncTopic(); form.classList.remove('is-done'); done.hidden = true; $('input[name="name"]', form).focus(); });
+  }
+
+  /* ---------- Copy email ---------- */
   const copyBtn = $('.copy');
   if (copyBtn) {
     const status = $('.copy-status');
     copyBtn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(copyBtn.dataset.copy); status.textContent = data.i18n.copied; }
-      catch { const sel = getSelection(), range = document.createRange(); range.selectNodeContents($('.email')); sel.removeAllRanges(); sel.addRange(range); }
+      catch { const sel = getSelection(), range = document.createRange(); range.selectNodeContents(copyBtn.previousElementSibling); sel.removeAllRanges(); sel.addRange(range); }
       setTimeout(() => { status.textContent = ''; }, 2000);
     });
   }

@@ -32,7 +32,7 @@
   const letters = $$('.talk-h .lt');
 
   // Generic reveal targets. They leave the CSS reveal system for good so the two never fight.
-  const revealSel = '.reveal:not(.flip):not(.cv-card), .sec-note, .more-head, .proj-filters, .peg-src, .table-details, .edu-h, .talk-main';
+  const revealSel = '.reveal:not(.flip), .sec-note, .more-head, .proj-filters, .view-sw, .peg-src, .edu-h, .talk-text, .reach > li';
 
   let mm = null, tickers = [];
   const addTicker = (fn) => { g.ticker.add(fn); tickers.push(fn); };
@@ -78,7 +78,7 @@
       }
 
       /* ---------- Section labels: wipe in from the left ---------- */
-      $$('.sec-head .kicker, .cv-card .kicker').forEach((k) => {
+      $$('.sec-head .kicker').forEach((k) => {
         g.fromTo(k, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: k, start: 'top 90%', once: true } });
       });
 
@@ -239,18 +239,22 @@
         ST.batch(flips, { start: 'top 90%', once: true, onEnter: (b) => g.to(b, { y: 0, opacity: 1, stagger: 0.09, clearProps: 'transform,opacity' }) });
       }
 
-      /* ---------- CV: card unfolds, the badge drops on its strap and keeps swinging ---------- */
-      const cv = $('.cv-card'), qr = $('.qr');
+      /* ---------- Contact: the form card unfolds, the badge drops on its strap and keeps swinging ---------- */
+      const cv = $('.talk-grid'), qr = $('.qr'), formCard = $('.talk-form');
       if (cv) {
-        cv.classList.remove('reveal');
-        const left = cv.firstElementChild ? [...cv.firstElementChild.children] : [];
         let swingOn = false;
-        const tl = g.timeline({ paused: true });
-        tl.fromTo(cv, { clipPath: 'inset(6% 22% 6% 22% round 32px)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', opacity: 1, duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath,opacity' })
-          .from(left, { y: 30, opacity: 0, stagger: 0.07, duration: 1, clearProps: 'transform,opacity' }, 0.6);
-        if (qr) tl.fromTo(qr, { y: -320, rotation: 34, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 2, ease: 'elastic.out(1, 0.32)', onComplete: () => { swingOn = true; } }, 0.7);
-        g.set(cv, { opacity: 0 });
-        ST.create({ trigger: cv, start: 'top 82%', once: true, onEnter: () => tl.play() });
+        if (formCard) {
+          const fields = $$(':scope > .seg, :scope > .f-row, :scope > .field, :scope > .f-foot', formCard);
+          const ft = g.timeline({ paused: true });
+          ft.fromTo(formCard, { clipPath: 'inset(8% 18% 8% 18% round 28px)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1, duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath,opacity' })
+            .from(fields, { y: 26, opacity: 0, stagger: 0.07, duration: 1, clearProps: 'transform,opacity' }, 0.55);
+          g.set(formCard, { opacity: 0 });
+          ST.create({ trigger: formCard, start: 'top 85%', once: true, onEnter: () => ft.play() });
+        }
+        if (qr) {
+          g.set(qr, { opacity: 0 });
+          ST.create({ trigger: qr, start: 'top 92%', once: true, onEnter: () => g.fromTo(qr, { y: -320, rotation: 34, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 2, ease: 'elastic.out(1, 0.32)', onComplete: () => { swingOn = true; } }) });
+        }
         if (qr && fine && desk) {
           let a = 0, w = 0;
           const push = (e) => { if (swingOn) w += g.utils.clamp(-1.2, 1.2, e.movementX * 0.035); };
@@ -305,7 +309,7 @@
         }
       }
       const blob = $('.blob');
-      if (blob) g.fromTo(blob, { scale: 0.35 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.talk', start: 'top 85%', end: 'center center', scrub: 1 } });
+      if (blob) g.fromTo(blob, { '--bs': 0.35 }, { '--bs': 1, ease: 'none', scrollTrigger: { trigger: '.talk', start: 'top 85%', end: 'center center', scrub: 1 } });
 
       return () => { cleanups.forEach((f) => f()); tickers.forEach((t) => g.ticker.remove(t)); tickers = []; };
     });

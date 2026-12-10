@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const pad = (n) => String(n).padStart(2, '0');
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const arrow = '<span class="arr" aria-hidden="true">↗</span>';
-const SECTIONS = ['s01', 'about', 'work', 'skills', 'roles', 'experience', 'cv', 'contact'];
+const SECTIONS = ['s01', 'about', 'work', 'skills', 'roles', 'experience', 'contact'];
 
 // Line icons for the "What I do" areas. Paths are drawn on scroll (stroke-dashoffset).
 const ICONS = {
@@ -71,7 +71,7 @@ function page(lang) {
     return { ref, label: kind === 'p' ? t(projById[id].title) : orgShort(expById[id]) };
   });
 
-  const nav = [['about', ui.nav.about], ['work', ui.nav.work], ['skills', ui.nav.skills], ['roles', ui.nav.roles], ['experience', ui.nav.experience], ['cv', ui.nav.cv], ['contact', ui.nav.contact]];
+  const nav = [['about', ui.nav.about], ['work', ui.nav.work], ['skills', ui.nav.skills], ['roles', ui.nav.roles], ['experience', ui.nav.experience], ['contact', ui.nav.contact]];
   const statN = (n) => n.replace('{projects}', String(projects.length));
   const year = new Date().getFullYear();
   const canonical = lang === 'en' ? person.site : person.site + 'fr.html';
@@ -86,11 +86,15 @@ function page(lang) {
     }])),
     i18n: {
       copied: t(ui.copied), noteToolkitTouch: t(ui.noteToolkitTouch),
-      cv: { en: { subject: ui.cvSubjectEn, body: ui.cvBodyEn }, fr: { subject: ui.cvSubjectFr, body: ui.cvBodyFr } },
+      form: {
+        msg: { subject: t(ui.subjectMsg), label: t(ui.fMessage), ph: t(ui.phMessage), send: t(ui.sendMsg), sent: t(ui.sentMsg) },
+        cv: { subject: { en: ui.cvSubjectEn, fr: ui.cvSubjectFr }, label: t(ui.fMessageOpt), ph: t(ui.phMessageCv), send: t(ui.sendCv), sent: t(ui.sentCv) },
+        sending: t(ui.sending), fail: t(ui.sendFail),
+      },
     },
     email: person.email,
+    formAjax: `https://formsubmit.co/ajax/${person.form}`,
   };
-  const mailCv = (l) => `mailto:${person.email}?subject=${encodeURIComponent(l === 'fr' ? ui.cvSubjectFr : ui.cvSubjectEn)}&body=${encodeURIComponent(l === 'fr' ? ui.cvBodyFr : ui.cvBodyEn)}`;
   const note = (text, cls = '') => `<p class="note ${cls}"><i class="pin" aria-hidden="true"></i><span>${text}</span></p>`;
 
   return `<!doctype html>
@@ -255,16 +259,21 @@ function page(lang) {
       <div><p class="kicker mono">${tx(ui.skillsKicker)}</p><h2 id="skills-h" class="rise">${raw(ui.skillsTitle)}</h2><p class="sec-note">${tx(ui.skillsNote)} ${tx(ui.pegHint)}</p></div>
       ${note(tx(ui.notePoint), 'note-point')}
     </header>
-    <div class="peg-src" role="group" aria-label="${tx(ui.usedInCol)}">
-      <button type="button" class="peg-btn" data-src="" aria-pressed="true">${tx(ui.pegAll)}</button>
-      ${pegSources.map((s) => `<button type="button" class="peg-btn" data-src="${s.ref}" aria-pressed="false">${esc(s.label)}</button>`).join('')}
+    <div class="view-sw" role="group" aria-label="${tx(ui.viewLabel)}">
+      <button type="button" class="view-btn" data-view="board" aria-pressed="true" aria-controls="skills-board"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="5.5" height="4" rx="1"/><rect x="9" y="2.5" width="5.5" height="4" rx="1"/><rect x="3" y="9.5" width="5.5" height="4" rx="1"/><rect x="10.5" y="9.5" width="4" height="4" rx="1"/></svg>${tx(ui.viewBoard)}</button>
+      <button type="button" class="view-btn" data-view="list" aria-pressed="false" aria-controls="skills-list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h9M5.5 8h9M5.5 12.5h9"/><circle cx="2.2" cy="3.5" r="1"/><circle cx="2.2" cy="8" r="1"/><circle cx="2.2" cy="12.5" r="1"/></svg>${tx(ui.viewList)}</button>
     </div>
-    <div class="pegboard">
-      <ul class="pegs">${skills.map((s, i) => `<li class="peg peg-${s.cat}" data-refs="${s.used.join(' ')}" style="--r:${((i * 37) % 7) - 3}deg"><i class="pin" aria-hidden="true"></i><span>${tx(s.name)}</span>${s.used.length > 1 ? `<small>×${s.used.length}</small>` : ''}</li>`).join('')}</ul>
-      <ul class="peg-legend mono">${categories.map((c) => `<li><i class="dot dot-${c.id}" aria-hidden="true"></i>${tx(c.label)}</li>`).join('')}</ul>
+    <div class="skills-view" id="skills-board" data-view="board">
+      <div class="peg-src" role="group" aria-label="${tx(ui.usedInCol)}">
+        <button type="button" class="peg-btn" data-src="" aria-pressed="true">${tx(ui.pegAll)}</button>
+        ${pegSources.map((s) => `<button type="button" class="peg-btn" data-src="${s.ref}" aria-pressed="false">${esc(s.label)}</button>`).join('')}
+      </div>
+      <div class="pegboard">
+        <ul class="pegs">${skills.map((s, i) => `<li class="peg peg-${s.cat}" data-refs="${s.used.join(' ')}" style="--r:${((i * 37) % 7) - 3}deg"><i class="pin" aria-hidden="true"></i><span>${tx(s.name)}</span>${s.used.length > 1 ? `<small>×${s.used.length}</small>` : ''}</li>`).join('')}</ul>
+        <ul class="peg-legend mono">${categories.map((c) => `<li><i class="dot dot-${c.id}" aria-hidden="true"></i>${tx(c.label)}</li>`).join('')}</ul>
+      </div>
     </div>
-    <details class="table-details">
-      <summary class="mono">${tx(ui.showTable)}</summary>
+    <div class="skills-view" id="skills-list" data-view="list" hidden>
       <div class="filters" role="group" aria-label="${tx(ui.skillCol)}">
         <button type="button" class="filter" data-filter="all" aria-pressed="true">${tx(ui.filterAll)}</button>
         ${categories.map((c) => `<button type="button" class="filter" data-filter="${c.id}" aria-pressed="false">${tx(c.label)}</button>`).join('')}
@@ -275,7 +284,7 @@ function page(lang) {
           <tbody>${skills.map((s) => `<tr data-cat="${s.cat}"><th scope="row"><span class="dot dot-${s.cat}" aria-hidden="true"></span>${tx(s.name)}</th><td>${s.used.map(evidence).join('')}</td></tr>`).join('')}</tbody>
         </table>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
@@ -317,43 +326,48 @@ function page(lang) {
   </div>
 </section>
 
-<section class="sec" id="cv" aria-labelledby="cv-h">
-  <div class="wrap cv-card reveal">
-    <div>
-      <p class="kicker mono">${tx(ui.cvKicker)}</p><h2 id="cv-h">${raw(ui.cvTitle)}</h2>
-      <p class="cv-text">${tx(ui.cvText)}</p>
-      <fieldset class="seg">
-        <legend>${tx(ui.cvLang)}</legend>
-        <label><input type="radio" name="cvlang" value="en"${lang === 'en' ? ' checked' : ''}><span>English</span></label>
-        <label><input type="radio" name="cvlang" value="fr"${lang === 'fr' ? ' checked' : ''}><span>Français</span></label>
-      </fieldset>
-      <div class="cv-actions">
-        <a class="btn btn-primary magnetic cv-mail" href="${esc(mailCv(lang))}">${tx(ui.cvRequest)} <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="${person.linkedin}" ${ext}>LinkedIn${arrow}</a>
-      </div>
-      <div class="copy-row"><code class="email">${esc(person.email)}</code><button type="button" class="copy" data-copy="${esc(person.email)}">${tx(ui.copyEmail)}</button><span class="copy-status" role="status"></span></div>
-    </div>
-    <figure class="qr"><img src="images/qr-linkedin.svg" alt="QR code: ${esc(person.linkedin)}" width="180" height="180"><figcaption>${tx(ui.qrCaption)}</figcaption></figure>
-  </div>
-</section>
-
 <section class="talk" id="contact" aria-labelledby="talk-h">
   <i class="blob" aria-hidden="true"></i>
-  <div class="wrap talk-grid">
-    <div class="talk-side">
-      ${note(tx(ui.talkNote), 'note-talk')}
-      <dl class="details">
-        <div><dt>${tx(ui.dLocation)}</dt><dd>${tx(person.location)}</dd></div>
-        <div><dt>${tx(ui.dLanguages)}</dt><dd>${tx(ui.languagesShort)}</dd></div>
-      </dl>
-    </div>
-    <div class="talk-main">
-      <svg class="squiggle" viewBox="0 0 160 30" aria-hidden="true"><path d="M2 15 Q 12 2 22 15 T 42 15 T 62 15 T 82 15 T 102 15 T 122 15 T 142 15 T 162 15"/></svg>
-      <p class="talk-text">${tx(ui.talkText)}</p>
-      <div class="cta">
-        <a class="btn btn-primary magnetic" href="mailto:${person.email}">${tx(ui.emailMe)} <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#cv">${tx(ui.getCv)}</a>
+  <div class="wrap">
+    <header class="sec-head talk-head"><p class="kicker mono">${tx(ui.talkKicker)}</p></header>
+    <div class="talk-grid">
+      <div class="talk-side">
+        <svg class="squiggle" viewBox="0 0 160 30" aria-hidden="true"><path d="M2 15 Q 12 2 22 15 T 42 15 T 62 15 T 82 15 T 102 15 T 122 15 T 142 15 T 162 15"/></svg>
+        <p class="talk-text">${tx(ui.talkText)}</p>
+        <ul class="reach">
+          <li><span class="reach-k mono">${tx(ui.dEmail)}</span><span class="reach-v"><a href="mailto:${person.email}">${esc(person.email)}</a><button type="button" class="copy" data-copy="${esc(person.email)}">${tx(ui.copyEmail)}</button><span class="copy-status" role="status"></span></span></li>
+          <li><span class="reach-k mono">${tx(ui.dPhone)}</span><span class="reach-v"><a href="${person.phoneHref}">${esc(person.phone)}</a></span></li>
+          <li><span class="reach-k mono">LinkedIn</span><span class="reach-v"><a href="${person.linkedin}" ${ext}>${esc(person.linkedin.split('/').filter(Boolean).pop())}${arrow}</a></span></li>
+          <li><span class="reach-k mono">GitHub</span><span class="reach-v"><a href="${person.github}" ${ext}>${esc(person.github.split('/').filter(Boolean).pop())}${arrow}</a></span></li>
+          <li><span class="reach-k mono">${tx(ui.dLocation)}</span><span class="reach-v">${tx(person.location)}</span></li>
+          <li><span class="reach-k mono">${tx(ui.dLanguages)}</span><span class="reach-v">${tx(ui.languagesShort)}</span></li>
+        </ul>
+        <figure class="qr"><img src="images/qr-linkedin.svg" alt="QR code: ${esc(person.linkedin)}" width="180" height="180"><figcaption>${tx(ui.qrCaption)}</figcaption></figure>
       </div>
+      <form class="talk-form" action="https://formsubmit.co/${person.form}" method="POST">
+        ${note(tx(ui.talkNote), 'note-talk')}
+        <input type="hidden" name="_subject" value="${tx(ui.subjectMsg)}">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="${person.site}success.html">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="seg topic">
+          <legend>${tx(ui.formTopic)}</legend>
+          <label><input type="radio" name="topic" value="message" checked><span>${tx(ui.topicMsg)}</span></label>
+          <label><input type="radio" name="topic" value="cv-en"><span>${tx(ui.topicCvEn)}</span></label>
+          <label><input type="radio" name="topic" value="cv-fr"><span>${tx(ui.topicCvFr)}</span></label>
+        </fieldset>
+        <div class="f-row">
+          <label class="field"><span>${tx(ui.fName)}</span><input type="text" name="name" required autocomplete="name" placeholder="${tx(ui.phName)}"></label>
+          <label class="field"><span>${tx(ui.fEmail)}</span><input type="email" name="email" required autocomplete="email" placeholder="${tx(ui.phEmail)}"></label>
+        </div>
+        <label class="field"><span class="f-msg-l">${tx(ui.fMessage)}</span><textarea name="message" rows="5" required placeholder="${tx(ui.phMessage)}"></textarea></label>
+        <div class="f-foot">
+          <button type="submit" class="btn btn-primary f-send">${tx(ui.sendMsg)} <span aria-hidden="true">→</span></button>
+          <p class="f-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="f-done" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg><p class="f-done-t"></p><button type="button" class="btn btn-ghost f-again">${tx(ui.sendAnother)}</button></div>
+      </form>
     </div>
   </div>
   <h2 id="talk-h" class="talk-h" aria-label="${esc(t(ui.talkTitle).replace(/<[^>]+>/g, ''))}"><span aria-hidden="true">${esc(t(ui.talkTitle).replace(/<[^>]+>/g, ''))}</span></h2>
@@ -364,9 +378,6 @@ function page(lang) {
   <div class="wrap foot-in">
     <p>© ${year} ${esc(person.first + ' ' + person.last)} · ${tx(person.location)}</p>
     <ul>
-      <li><a href="${person.github}" ${ext}>GitHub</a></li>
-      <li><a href="${person.linkedin}" ${ext}>LinkedIn</a></li>
-      <li><a href="mailto:${person.email}">${tx(ui.dEmail)}</a></li>
       <li><a href="ai.html">${tx(ui.aiFacts)}</a></li>
       <li><a href="#top">${tx(ui.backTop)} ↑</a></li>
     </ul>
