@@ -135,8 +135,8 @@ a:hover > .arr { transform: translate(2px, -2px); }
 .tags li { font: 400 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--line); color: var(--mut); }
 .round { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); font-size: 15px; transition: background-color .2s, scale .15s; }
 .round:active { scale: .94; }
-.sec { position: relative; padding-block: clamp(48px, 6vw, 88px); }
-.sec-head { margin-bottom: 40px; max-width: 780px; }
+.sec { position: relative; padding-block: clamp(24px, 3vw, 44px); }
+.sec-head { margin-bottom: 32px; max-width: 780px; }
 .sec-head-row { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
 h2 { font-size: clamp(42px, 6vw, 84px); font-weight: 800; letter-spacing: -.055em; line-height: .98; }
@@ -307,7 +307,7 @@ h2 > span:not(.rw) { color: var(--faint); }
 .stage.is-static .device { position: relative; left: auto; top: auto; translate: none; width: 100%; max-width: 640px; margin-top: 28px; transform: none !important; opacity: 1 !important; }
 
 /* More projects */
-.more { position: relative; margin-top: clamp(48px, 6vw, 80px); }
+.more { position: relative; margin-top: clamp(36px, 4vw, 56px); }
 .more-head { position: relative; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line-2); }
 .note-more { --nr: 3deg; margin-left: auto; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 12px 14px; }
 .proj-filters { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; isolation: isolate; }
@@ -446,7 +446,7 @@ h2 > span:not(.rw) { color: var(--faint); }
 .qr figcaption { margin-top: 8px; font-size: 12.5px; color: #536479; }
 
 /* ---------- Let's talk ---------- */
-.talk { position: relative; overflow: clip; padding-top: clamp(48px, 6vw, 88px); isolation: isolate; }
+.talk { position: relative; overflow: clip; padding-top: clamp(24px, 3vw, 44px); isolation: isolate; }
 .blob { position: absolute; left: 0; top: 0; width: 560px; height: 560px; border-radius: 50%; translate: var(--bx, 50vw) var(--by, 420px); margin: -280px 0 0 -280px; background: radial-gradient(circle at 40% 40%, var(--cyan), var(--blue) 45%, transparent 70%); filter: blur(10px); opacity: .85; z-index: -1; pointer-events: none; transition: translate .9s var(--ease-out); }
 .talk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .note-talk { --nr: -3deg; margin-bottom: 30px; }
