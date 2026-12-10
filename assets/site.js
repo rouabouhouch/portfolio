@@ -374,6 +374,7 @@
         projs.forEach((p) => { p.classList.add('is-active'); $$('.st-steps li', p).forEach((li) => { li.classList.add('on'); li.classList.remove('cur'); }); });
       } else { projs.forEach((p) => p.classList.remove('is-active')); }
     };
+    layout(); // apply the static or pinned layout now, before other scripts measure the page
     let lastActive = -1, lastStep = -1;
     onScrollFns.push(() => {
       layout();

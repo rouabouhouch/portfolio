@@ -221,6 +221,8 @@
     else if (motionOn() && !mm) { build(); ST.refresh(); }
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  // Layout settles after fonts load; recompute trigger positions then.
+  // Layout settles after fonts, images and the first layout pass; recompute trigger positions then.
+  requestAnimationFrame(() => requestAnimationFrame(() => ST.refresh()));
+  addEventListener('load', () => ST.refresh());
   if (document.fonts) document.fonts.ready.then(() => ST.refresh());
 })();

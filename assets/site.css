@@ -701,3 +701,104 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 45; pointer-event
 }
 @media (hover: none) { .preview, .note-more { display: none; } }
 .coin-face.coin-sm { font-size: 12.5px; letter-spacing: 0; }
+
+/* ============================================================
+   Static project stage (phones, motion off): each project's
+   text is followed by its own diagram instead of all at the end
+   ============================================================ */
+.stage.is-static .stage-sticky { display: flex; flex-direction: column; align-items: stretch; }
+.stage.is-static .st-proj:nth-child(1) { order: 1; } .stage.is-static .device[data-i="0"] { order: 2; }
+.stage.is-static .st-proj:nth-child(2) { order: 3; } .stage.is-static .device[data-i="1"] { order: 4; }
+.stage.is-static .st-proj:nth-child(3) { order: 5; } .stage.is-static .device[data-i="2"] { order: 6; }
+.stage.is-static .st-proj:nth-child(4) { order: 7; } .stage.is-static .device[data-i="3"] { order: 8; }
+
+/* ============================================================
+   Phones
+   ============================================================ */
+@media (max-width: 640px) {
+  html { -webkit-tap-highlight-color: transparent; }
+  .sec-head { margin-bottom: 26px; }
+  h2 { font-size: clamp(38px, 11vw, 52px); }
+
+  /* Hero: stats in one row, portrait centred */
+  .name { margin: 16px 0 20px; }
+  .bio { font-size: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 28px; }
+  .stats li { max-width: none; font-size: 11.5px; padding: 14px 12px; border-radius: 14px; background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--line); }
+  .stats b { font-size: 26px; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; }
+  .cta .btn { justify-content: center; padding: 0 14px; }
+  .hero-visual { justify-self: center; width: min(330px, 84%); margin: 8px auto 0; }
+  .hero-grid { padding-block: 24px 64px; gap: 36px; }
+
+  /* About: a vertical timeline with a rail and dots */
+  .about-top { margin-bottom: 28px; gap: 18px; }
+  .path { flex-direction: column; align-items: stretch; gap: 0; padding-left: 22px; position: relative; }
+  .path::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: linear-gradient(var(--accent), var(--line-2)); }
+  .path > li:not(.path-arr) { position: relative; padding: 0 0 16px; }
+  .path > li:not(.path-arr)::before { content: ''; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-sizing: border-box; }
+  .path > li:last-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+  .path > li:last-child { padding-bottom: 0; }
+  .path > li.path-arr { display: none; }
+
+  /* Areas: compact rows, icon beside the text */
+  .areas { gap: 10px; margin-top: 32px; }
+  .area { min-height: 0; display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 4px; padding: 20px 20px 20px 18px; border-radius: 20px; }
+  .area .icon { grid-row: 1 / 3; width: 44px; height: 44px; }
+  .area h3 { margin: 0; font-size: 21px; padding-right: 26px; }
+  .area p { font-size: 14.5px; }
+  .area::after { top: 20px; right: 18px; }
+  .marquee { margin-block: 36px 32px; }
+  .marquee li { font-size: 13px; padding: 11px 16px; }
+
+  /* Work: tighter project blocks; the diagram already shows the steps */
+  .stage.is-static .st-proj { margin-top: 44px; gap: 10px; }
+  .stage.is-static .st-proj h3 { font-size: 44px; }
+  .stage.is-static .st-sub { font-size: 16px; }
+  .stage.is-static .st-steps { display: none; }
+  .stage.is-static .device { margin-top: 18px; }
+  .device-in { padding: 18px 18px 20px; border-width: 7px; border-radius: 22px; }
+  .device-head h4 { font-size: 22px; }
+  .st-links { gap: 8px; }
+  .st-links .btn { min-height: 42px; padding: 0 16px; font-size: 13.5px; }
+  .st-links .chip-link { min-height: 42px; }
+
+  /* Filter rows scroll sideways instead of stacking */
+  .proj-filters, .peg-src { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px; scroll-padding-inline: 20px; -webkit-mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); }
+  .proj-filters::-webkit-scrollbar, .peg-src::-webkit-scrollbar { display: none; }
+  .pf, .peg-btn { flex: none; white-space: nowrap; }
+  .more-head { gap: 12px; }
+  .more-row { padding: 18px 4px; }
+
+  /* Skills */
+  .pegboard { transform: none; }
+  .peg-legend { gap: 10px 16px; }
+
+  /* Roles: shorter cards */
+  .flip-in { min-height: 250px; }
+  .face { padding: 22px; }
+  .front .face-n { font-size: 78px; right: 14px; }
+
+  /* Education: two by two */
+  .coins { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .coin-item { padding: 18px 10px; border-radius: 18px; }
+  .coin { width: 68px; height: 68px; margin-bottom: 8px; }
+  .coin-face { font-size: 14px; }
+  .coin-face.coin-sm { font-size: 10px; }
+  .edu-t { font-size: 15px; }
+  .edu-s, .edu-w { font-size: 12px; }
+  .edu-h { margin: 40px 0 18px; }
+
+  /* CV: equal buttons, badge centred */
+  .cv-card { padding: 26px 20px 30px; border-radius: 26px; gap: 24px; }
+  .cv-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .cv-actions .btn { justify-content: center; padding: 0 12px; }
+  .copy-row { gap: 8px; }
+  .email { font-size: 12.5px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .qr { justify-self: center; }
+
+  /* Contact */
+  .talk-grid { gap: 28px; }
+  .talk-text { font-size: 16.5px; }
+  .talk .cta { grid-template-columns: 1fr 1fr; }
+}
