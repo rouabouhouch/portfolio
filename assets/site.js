@@ -234,10 +234,88 @@
     }
     for (let i = 0; i < N; i++) {
       const d = proj[i * 3 + 2];
-      ctx2.fillStyle = `rgba(${orbRGB},${(0.15 + d * 0.75).toFixed(3)})`;
+      ctx2.fillStyle = `rgba(${orbRGB},${((0.15 + d * 0.75) * (1 - tagK * 0.55)).toFixed(3)})`;
       ctx2.beginPath(); ctx2.arc(proj[i * 3], proj[i * 3 + 1], 0.6 + d * 1.7, 0, 6.2832); ctx2.fill();
     }
+    drawTags();
   }
+
+  /* ---------- Skill globe: hovering the photo puts the toolkit on the sphere ---------- */
+  const visual = $('.hero-visual'), portrait = $('.portrait');
+  const tagWrap = document.createElement('div');
+  tagWrap.className = 'orb-tags'; tagWrap.setAttribute('aria-hidden', 'true');
+  // One list, groups interleaved so the colours mix around the ring.
+  const groups = $$('.stack-pop > div').map((grp) => $$('li', grp).map((li) => li.textContent));
+  const tags = [];
+  for (let r = 0; groups.some((g) => r < g.length); r++) groups.forEach((g, gi) => {
+    if (r >= g.length) return;
+    const t = document.createElement('span'); t.className = `orb-tag t${gi}`; t.textContent = g[r]; tagWrap.append(t); tags.push(t);
+  });
+  if (visual && orb && tags.length) visual.insertBefore(tagWrap, orb.nextSibling);
+  let tagK = 0, tagTarget = 0, tagRaf = 0, tagRx = 0, tagRy = 0;
+  const measureTags = () => {
+    if (!portrait) return;
+    const pr = portrait.getBoundingClientRect(), vr = visual.getBoundingClientRect();
+    const cxv = vr.left + vr.width / 2, side = Math.min(cxv, innerWidth - cxv);
+    // No room beside the photo (phones): the ring rides over its edges instead of under them.
+    const over = side - 48 < pr.width / 2 + 20;
+    tagWrap.classList.toggle('over', over);
+    tagRx = Math.min(pr.width / 2 + 52, side - (over ? 48 : 84)); tagRy = pr.height / 2 + 40;
+  };
+  // The ring follows the photo's rounded-rectangle outline, spaced evenly along it, and turns with the sphere.
+  const ringPt = (u, rx, ry) => {
+    const rho = Math.min(rx, ry) * 0.35, a = rx - rho, b = ry - rho, q = Math.PI * rho / 2;
+    const segs = [
+      [a, (t) => [t * a, -ry]], [q, (t) => [a + rho * Math.sin(t * Math.PI / 2), -b - rho * Math.cos(t * Math.PI / 2)]],
+      [2 * b, (t) => [rx, -b + t * 2 * b]], [q, (t) => [a + rho * Math.cos(t * Math.PI / 2), b + rho * Math.sin(t * Math.PI / 2)]],
+      [2 * a, (t) => [a - t * 2 * a, ry]], [q, (t) => [-a - rho * Math.sin(t * Math.PI / 2), b + rho * Math.cos(t * Math.PI / 2)]],
+      [2 * b, (t) => [-rx, b - t * 2 * b]], [q, (t) => [-a - rho * Math.cos(t * Math.PI / 2), -b - rho * Math.sin(t * Math.PI / 2)]],
+      [a, (t) => [-a + t * a, -ry]],
+    ];
+    const P = segs.reduce((s, [l]) => s + l, 0);
+    let d = ((u % 1) + 1) % 1 * P;
+    for (const [l, f] of segs) { if (d <= l) return f(l ? d / l : 0); d -= l; }
+    return [0, -ry];
+  };
+  function drawTags() {
+    if (!tags.length) return;
+    if (tagK < 0.005) { if (tagWrap.classList.contains('on')) tagWrap.classList.remove('on'); return; }
+    tagWrap.classList.add('on');
+    const n = tags.length, grow = 0.72 + 0.28 * tagK, turn = (ang * 1.7 + mx * 0.5) / 6.2832;
+    tags.forEach((t, i) => {
+      // Stagger: each tag slides out a little after the one before it.
+      const k = Math.min(1, Math.max(0, tagK * 1.7 - (i / n) * 0.7));
+      const g2 = grow * (0.8 + 0.2 * k);
+      const [x, y] = ringPt(i / n + turn, tagRx * g2, tagRy * g2);
+      const d = (y / (tagRy * g2) + 1) / 2; // lower edge reads as nearer
+      t.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${((0.86 + d * 0.18) * (0.7 + 0.3 * k)).toFixed(3)})`;
+      t.style.opacity = (k * (0.6 + d * 0.4)).toFixed(3);
+      t.style.zIndex = String(Math.round(d * 100));
+    });
+  }
+  const tagLoop = () => {
+    tagK += (tagTarget - tagK) * 0.09;
+    if (!orbRaf) { if (motionOn()) ang += 0.0022; drawOrb(); }
+    if (Math.abs(tagTarget - tagK) > 0.004) tagRaf = requestAnimationFrame(tagLoop);
+    else { tagK = tagTarget; tagRaf = 0; if (!orbRaf) drawOrb(); }
+  };
+  const showTags = (on) => {
+    tagTarget = on ? 1 : 0; if (on) measureTags();
+    visual.classList.toggle('show-skills', on);
+    if (!motionOn()) { tagK = tagTarget; drawOrb(); return; }
+    if (!tagRaf) tagRaf = requestAnimationFrame(tagLoop);
+  };
+  if (visual && orb && tags.length && portrait) {
+    // Mouse: hover. Touch and pen: tap the photo to toggle.
+    let lastType = 'mouse';
+    portrait.addEventListener('pointerdown', (e) => { lastType = e.pointerType; });
+    portrait.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showTags(true); });
+    visual.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') showTags(false); });
+    portrait.addEventListener('click', () => { if (lastType !== 'mouse' || !fine) showTags(tagTarget === 0); });
+    new IntersectionObserver(([en]) => { if (!en.isIntersecting && tagTarget) showTags(false); }).observe(portrait);
+    addEventListener('resize', () => { if (tagTarget) measureTags(); });
+  }
+
   const orbLoop = () => { ang += 0.0022; drawOrb(); orbRaf = orbVisible && motionOn() ? requestAnimationFrame(orbLoop) : 0; };
   if (orb) {
     new IntersectionObserver(([en]) => { orbVisible = en.isIntersecting; if (orbVisible && !orbRaf && motionOn()) orbLoop(); }).observe(orb);

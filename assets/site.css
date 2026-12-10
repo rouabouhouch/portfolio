@@ -829,3 +829,16 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 45; pointer-event
   .mob-fun .blob { animation: blob-drift 9s ease-in-out infinite alternate; }
 }
 @keyframes blob-drift { 0% { translate: 30vw 0; } 50% { translate: 62vw -40px; } 100% { translate: 44vw 10px; } }
+
+/* Skill globe: the toolkit rides the dot sphere behind the photo while you hover it */
+.orb-tags { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; pointer-events: none; }
+.orb-tags:not(.on) { visibility: hidden; }
+.orb-tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; white-space: nowrap; font: 600 12.5px/1 var(--mono); letter-spacing: -.01em; color: var(--fg); background: color-mix(in srgb, var(--card) 90%, transparent); border: 1px solid var(--line-2); box-shadow: 0 10px 22px -12px rgb(0 0 0 / .65); opacity: 0; will-change: transform, opacity; }
+.orb-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.orb-tag.t0 { --c: var(--blue); } .orb-tag.t1 { --c: var(--cyan); } .orb-tag.t2 { --c: #8e98a8; }
+[data-theme="pink"] .orb-tag.t1 { --c: #f08a3e; }
+.orb { transition: opacity .5s; }
+.portrait { cursor: crosshair; }
+@media (hover: none) { .portrait { cursor: pointer; } }
+@media (max-width: 640px) { .orb-tag { font-size: 10.5px; padding: 5px 9px 5px 8px; gap: 5px; } }
+.orb-tags.over { z-index: 2; }
